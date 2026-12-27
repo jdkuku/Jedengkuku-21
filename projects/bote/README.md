@@ -27,3 +27,5 @@ Not in the repo: the voiceover, `web/timing.json` (word timings and loudness cur
 Third party: `web/lib/three.module.js` (three.js, MIT), `web/LilitaOne.ttf` (SIL Open Font License).
 
 Sound (downloaded separately, not in the repo): effects from the npm packages `game-sound-effects` and `media-cut-workbench-sounds-sfx` (all CC0). Music from the FreeCol soundtrack by Alexander Zhelanov and Stian Grenborgen, CC BY 4.0: **credit is required wherever the video is published**.
+
+Thumbnail: `node render.mjs <dir> 0 1080 1 "&mode=thumb"`, then `python3 thumb.py <dir>/f0000.jpg <out.jpg>` adds the headline and arrow (needs Pillow).

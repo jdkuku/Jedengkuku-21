@@ -1,0 +1,14 @@
+// thumbnail: the yard set, posed for one still. Two poses; the headline is added by thumb.py.
+import { THREE, scene, camera, render, setGrade, setDof } from './gfx.js'; import * as Wd from './world.js'; import { act } from './story.js'; import { hide2, look2 } from './acts.js'; import { T, PI } from './h.js'; 
+export const TOTAL = 2;
+const V = [
+  { p: [.36, 1.80, 4.1], l: [.34, 1.50, .4], v: 56.5, r: -2, a: 1.20, J: { x: .13, y: -.33, z: 1.65, ry: .10, ex: 'gasp', L: 'head', R: [.41, .84, .10] }, B: { x: -.02, z: .22, ry: .22, ex: 'sly', L: 'hang', R: 'hip' } },
+  { p: [.36, 1.80, 4.1], l: [.34, 1.50, .4], v: 56.5, r: -2, a: 1.20, J: { x: .15, y: -.33, z: 1.65, ry: .04, ex: 'shock', L: 'head', R: 'head' }, B: { x: -.02, z: .22, ry: .22, ex: 'smirk', L: 'hang', R: 'hip' } }];
+// soft light and rays behind the bottle
+const gc = document.createElement('canvas'); gc.width = gc.height = 512; { const c = gc.getContext('2d'), g = c.createRadialGradient(256, 256, 20, 256, 256, 256); g.addColorStop(0, 'rgba(255,250,200,1)'); g.addColorStop(.45, 'rgba(255,236,140,.62)'); g.addColorStop(1, 'rgba(255,220,90,0)'); c.fillStyle = g; c.fillRect(0, 0, 512, 512); c.globalCompositeOperation = 'lighter'; for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283; c.beginPath(); c.moveTo(256, 256); c.lineTo(256 + 250 * Math.cos(a - .10), 256 + 250 * Math.sin(a - .10)); c.lineTo(256 + 250 * Math.cos(a + .10), 256 + 250 * Math.sin(a + .10)); const r = c.createRadialGradient(256, 256, 30, 256, 256, 250); r.addColorStop(0, 'rgba(255,255,220,.75)'); r.addColorStop(1, 'rgba(255,240,150,0)'); c.fillStyle = r; c.fill(); } }
+const glow = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 1.75), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(gc), transparent: true, depthWrite: false })); glow.userData.nd = 'skip'; scene.add(glow);
+export const frame = (f) => { const s = V[f % 2], t = 20.7; act(t); hide2(); Wd.setDoor(s.a, [.05, .06], 0, t); const b = Wd.mainBottle, k = 1.95, k0 = b.scale.y; b.scale.setScalar(k); b.position.y -= .42 * (k - k0); b.position.z += .10; b.rotation.z = -.10; b.position.x -= .085; glow.position.set(b.position.x + .06, b.position.y + .40, b.position.z - .12); b.u.lvl.value = .84; b.u.t.value = 1.2;
+  for (const n in T) T[n].root.visible = n === 'jomar' || n === 'berting'; T.jomar.pose({ look: [0, 0], blink: 0, hr: -.06, ...s.J }); T.berting.pose({ y: .045, look: [.7, 0], blink: 0, ...s.B });
+  camera.position.set(...s.p); camera.fov = s.v; camera.up.set(Math.sin(s.r * PI / 180), Math.cos(s.r * PI / 180), 0); camera.lookAt(...s.l); camera.updateProjectionMatrix(); camera.updateMatrixWorld(); look2(t); Wd.sky.position.copy(camera.position);
+  glow.quaternion.copy(camera.quaternion);
+  setGrade({ sat: 1.18, con: 1.14, vig: .10, bloom: .38, gam: .77, gain: [.95, .945, .95] }); setDof(new THREE.Vector3(...s.p).distanceTo(new THREE.Vector3(s.J.x, 1.36, s.J.z)), 0); render(f, null, 0); };
