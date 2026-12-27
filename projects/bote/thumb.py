@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""thumb.py <still.jpg> <out.jpg>  -> headline and arrow on the 1080x1920 thumbnail still"""
+"""thumb.py <still.jpg> <out.jpg>  -> the headline of $PROJ/headline.py on the 1080x1920 thumbnail still"""
 import sys, os, math; from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); im = Image.open(sys.argv[1]).convert('RGB'); K = 2; W, H = im.width * K, im.height * K
 F = lambda s: ImageFont.truetype(HERE + '/web/LilitaOne.ttf', s * K); L = Image.new('RGBA', (W, H), (0, 0, 0, 0))
@@ -14,6 +14,6 @@ def arrow(p0, p1, p2, w, col, ink):  # curved, growing towards the head
     for grow, c in ((20, '#ffffff'), (11, ink), (0, col)):
         for i, (x, y) in enumerate(P): r = (w * (.42 + .36 * i / 60) / 1 + grow) * K * .8; d.ellipse([x * K - r, y * K - r, x * K + r, y * K + r], fill=c)
         q = [(x * K, y * K) for x, y in (tip, *wing)]; d.polygon(q, fill=c); d.line(q + q[:2], fill=c, width=max(1, int((grow * 1.7 + 14) * K)), joint='curve'); [d.ellipse([x - (grow * .85 + 7) * K, y - (grow * .85 + 7) * K, x + (grow * .85 + 7) * K, y + (grow * .85 + 7) * K], fill=c) for x, y in q]
-words('PARA SAAN', 186, 540, 388, '#ffffff', '#1a1210', 15, 2.5); words("'TO?!", 196, 318, 562, '#ffd91f', '#1a1210', 16, 3); arrow((610, 520), (985, 500), (872, 770), 40, '#ff2d37', '#1a1210')
+exec(compile(open((os.environ.get('PROJ') or HERE) + '/headline.py').read(), 'headline.py', 'exec'))  # the film's own headline
 S = L.getchannel('A').filter(ImageFilter.GaussianBlur(14 * K)).point(lambda v: int(v * .55)); sh = Image.new('RGBA', (W, H), (20, 8, 0, 0)); sh.putalpha(S); big = Image.new('RGBA', (W, H), (0, 0, 0, 0)); big.alpha_composite(sh, (0, 8 * K)); big.alpha_composite(L)
 im = im.convert('RGBA'); im.alpha_composite(big.resize(im.size, Image.LANCZOS)); im.convert('RGB').save(sys.argv[2], quality=95, subsampling=0)

@@ -27,3 +27,5 @@ S=/tmp/x ../bote/stills.sh name shots                           # one still from
 Not in the repo: the voiceover, `web/timing.json` made from it, sounds and renders.
 
 Music: "Sunrise" from the FreeCol soundtrack by Alexander Zhelanov and Stian Grenborgen, CC BY 4.0: **credit is required wherever the video is published**. Effects: npm packages `game-sound-effects` and `media-cut-workbench-sounds-sfx` (CC0).
+
+Thumbnail: `web/thumb.js` poses the still and `headline.py` holds the lettering. With `PROJ` set, run in `../bote`: `node render.mjs <dir> 0 1080 1 "&mode=thumb"`, then `python3 thumb.py <dir>/f0000.jpg <out.jpg>`.
