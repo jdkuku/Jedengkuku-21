@@ -43,6 +43,8 @@ export const hullMat = new THREE.ShaderMaterial({ uniforms: hullU, side: THREE.B
     float pw = d*2.*th/res; float w = min(.0062 + pw*3.6*(res/1920.), .024); mv.xyz += n*w; gl_Position = projectionMatrix*mv; }`,
   fragmentShader: `uniform vec3 inkC; void main(){ gl_FragColor = vec4(inkC,1.); }` });
 export const inkCol = hullU.inkC;
+// the same ink for very small things: the line shrinks with the object, so it never swallows it
+export const hullSmall = hullMat.clone(); hullSmall.uniforms = hullU; hullSmall.vertexShader = hullMat.vertexShader.replace('mv.xyz += n*w;', 'w *= clamp(length(modelMatrix[0].xyz)*.62, .12, 1.); mv.xyz += n*w;');
 // white head: never lit by the scene, only a fixed soft shade + a per-scene tint
 export const faceTint = { value: new THREE.Color(1, 1, 1) };
 export const headMat = new THREE.ShaderMaterial({ uniforms: { tint: faceTint },
