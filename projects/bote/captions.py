@@ -1,14 +1,14 @@
 # python3 captions.py <out.ass> [end seconds]
 # captions in the reference's style: 1-2 words, Lilita One, white, thick black outline, 68% down; quoted dialogue in CAPS
 import json,re,os,sys
-W=os.path.dirname(os.path.abspath(__file__)); D=json.load(open(W+'/web/timing.json'))['words']; lim=float(sys.argv[2]) if len(sys.argv)>2 else 1e9
+W=os.environ.get('PROJ') or os.path.dirname(os.path.abspath(__file__)); D=json.load(open(W+'/web/timing.json'))['words']; lim=float(sys.argv[2]) if len(sys.argv)>2 else 1e9
 q=False; I=[]
 for w in D:
     if w['w'].startswith('"'): q=True
     I.append({**w,'q':q})
     if w['w'].endswith('"'): q=False
-cl=lambda s: re.sub(r'["—,]','',s).rstrip('.') if not s.endswith('…') else s
-stop=lambda s: bool(re.search(r'[.!?…—,]"?$',s)); G=[];i=0
+cl=lambda s: re.sub(r'["—,();]','',s).rstrip('.') if not s.endswith('…') else s
+stop=lambda s: bool(re.search(r'[.!?…—,;][")]?$',s)); G=[];i=0
 P={'ang','ng','sa','si','ni','na','at','ay','nang','may','mga','o','pa','ba','ka','mo'} - {'ka','mo','ba','pa'}
 base=lambda w: re.sub(r"[^a-z'-]",'',w.lower())
 while i<len(I):

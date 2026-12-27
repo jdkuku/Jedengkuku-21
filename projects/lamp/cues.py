@@ -1,0 +1,18 @@
+# sound cues of this film, run by ../bote/mix.py: s(time, sound, level dB, align, speed, cut, pan, fade); w(word, from) = when that word starts
+iha, hin, mam = w('nagpapa-ihaw'), w('hindi', 14), w('mamaya')
+s(.02, 'g:crickets-2', -21, cut=6.9, fade=.5); s(.03, 'm:143', -11)
+s(w('nagtaka') + .02, 'g:gasp-1', -10); s(w('nagtaka') + .10, 'm:095', -13); s(w('makita') + .02, 'm:088', -12)
+s(w('makintab'), 'm:145', -9); s(w('likod') - .06, 'm:049', -10); s(w('maliit'), 'g:spring-2', -14, cut=.6); s(w('led'), 'm:050', -10); s(w('led') + .05, 'm:038', -13); s(w('lito') - .04, 'm:052', -10)
+s(7.42, 'g:frying_sizzle-1', -14, cut=1.0, fade=.3); s(7.60, 'g:card-fan-1', -14)
+for i in range(3): s(w('agad') + .02 + i * .22, f'g:footstep_concrete_00{i}', -11)
+s(w('tinawanan') + .05, 'g:laugh-1', -13, cut=1.5, fade=.4); s(w('aling') + .05, 'm:083', -15, cut=1.2, fade=.4)
+s(w('hoy'), 'm:098', -10)
+for i in range(3): s(iha + .06 + i * .14, f'g:pop-{i + 1}', -12, pan=-.5 + i * .5)
+s(iha + .10, 'g:frying_sizzle-2', -12, cut=1.45, fade=.25); s(iha + .38, 'm:029', -10)
+s(w('lamp', 13) - .02, 'm:053', -8); s(w('lamp', 13) + .02, 'm:036', -12)
+s(hin + .16, 'g:impactMetal_heavy_001', -8); s(hin + .20, 'g:cat-1', -13, cut=.8); s(w('oven') - .02, 'g:ding-1', -11, cut=.7); s(w('oven') + .04, 'm:045', -10)
+s(w('hintayin') - .02, 'g:chime-1', -16, cut=1.1, fade=.4); s(w('mas') - .02, 'm:138', -17, cut=1.4, fade=.2); s(w('maliwanag') + .10, 'm:144', -10); s(mam, 'm:097', -13)
+# a soft air pass under each fast camera move (peak on the middle of the move)
+for i, t in enumerate([1.09, 3.51, 5.29, 6.61, 7.52, 8.43, 10.66, 11.81, 13.37, 15.53, 18.16]): s(t, ('m:001', 'm:008', 'm:002', 'm:005', 'm:009', 'm:003')[i % 6], -15 if i % 3 else -13, al='pk', pan=(-.35, .35)[i % 2])
+# music: (film start, film end, file, start in file, level, fade in, fade out)
+M = [(0, D, 'sunrise.ogg', 4.6, -20, .03, .10)]

@@ -12,7 +12,7 @@ Real-time toon 3D (three.js in headless Chromium), rendered frame by frame. 1080
 | `web/acts.js` | the rest of the film, 20-109 s: camera flight, acting, lighting by scene |
 | `web/h.js` | word cues, keyframes, hand tracks, idle life |
 | `web/props.js`, `web/sets.js` | tools, signs, arrows, Earth, mosquitoes; the cloud stage, Jomar's house, Mang Berting's room |
-| `mix.py` | voice + recorded music + recorded effects, each aligned to its picture event |
+| `cues.py`, `mix.py` | voice + recorded music + recorded effects, each aligned to its picture event |
 | `web/sheet.js` | cast sheet poses (`&mode=sheet`) |
 
 ```
