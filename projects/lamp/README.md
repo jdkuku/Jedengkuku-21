@@ -7,7 +7,10 @@ Same engine and look as `../bote`; this folder holds only what is new for this f
 | `web/cast2.js` | the new cast: Lito, Aling Rosa, the tanod, Bebang, the balut vendor |
 | `web/night.js` | Lito's porch study corner, the lamp with a face, the foil reflector, the grill cart, street lights, small animals |
 | `web/things.js` | hand props and gags (fan, barbecue sticks, oven, flashlight, signs) |
-| `web/story.js` | camera flight and acting, cued to the spoken words |
+| `web/more.js` | props of the second half: foil sheet, light balls, hot bulb, meter, magnifier, books, the giant lamp and fireworks |
+| `web/story.js` | camera flight and acting 0-19 s, and the frame loop |
+| `web/rest.js` | camera flight, acting, light and signs 19-63 s; the end flies back into frame 0 |
+| `web/cam.js` | `fit()`: frames a subject by width, so nothing is cropped |
 | `web/sheet.js`, `cast_sheet.py` | cast sheet poses and layout |
 | `cues.py` | sound effects and music, each aligned to its picture event |
 
@@ -15,9 +18,9 @@ Same engine and look as `../bote`; this folder holds only what is new for this f
 
 ```
 export PROJ=$PWD
-./render_all.sh <frames dir> 0-566                              # full-size frames, 4 browsers, restartable
-python3 ../bote/mix.py voice.wav <sounds dir> <music dir> mix.wav 18.87
-../bote/finish.sh <frames dir> mix.wav out.mp4 18.87            # captions + sound, -14 LUFS
+./render_all.sh <frames dir> 0-1898                             # full-size frames, 4 browsers, restartable
+python3 ../bote/mix.py voice.wav <sounds dir> <music dir> mix.wav 63.3
+../bote/finish.sh <frames dir> mix.wav out.mp4 63.3            # captions + sound, -14 LUFS
 S=/tmp/x ../bote/stills.sh name shots                           # one still from the middle of every shot
 ```
 
