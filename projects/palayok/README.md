@@ -41,9 +41,17 @@
 
 ```
 S=/tmp/x ./stills.sh name shots                      # one still from the middle of every shot
-./render_all.sh frames 0-10284                       # 4 browsers, continues where it stopped
+./render_all.sh frames 0-10284                       # 4 browsers, continues where it stopped, restarts a browser that dies
 PROJ=. python3 ../bote/mix.py voice.wav sfx music mix.wav 342.83
-./finish.sh frames mix.wav palayok.mp4 342.83        # captions + sound, -14 LUFS
+CRF=22 PRE=slow ./finish.sh frames mix.wav palayok.mp4 342.83   # captions + sound, -14 LUFS; leave CRF and PRE out for a file twice as big
+```
+
+Checks before the film is finished:
+
+```
+node tools/signs.mjs 0-10284                         # every sign and bubble: off the picture, hidden, or on the captions (JOB=0/4 .. 3/4 to split)
+python3 tools/glitch.py                              # frames: missing, frozen, holes, one-frame jumps (usage in the file)
+python3 tools/cuts.py frames 0 10284 cuts.txt        # a cut that lands one frame early or late; cuts.txt = the CUTS line the page logs
 ```
 
 Not in the repo: the voiceover, `web/timing.json`, sounds and renders. Music: FreeCol soundtrack by Alexander Zhelanov, CC BY 4.0 (credit wherever the video is published); effects CC0.
