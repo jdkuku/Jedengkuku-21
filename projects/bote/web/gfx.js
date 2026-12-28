@@ -89,8 +89,8 @@ const dofP = pass({ src: { value: rtI.texture }, nd: { value: rtN.texture }, res
 const brP = pass({ src: { value: rtD.texture } }, `uniform sampler2D src; varying vec2 vUv; void main(){ vec3 c=texture2D(src,vUv).rgb; float l=max(c.r,max(c.g,c.b)); gl_FragColor=vec4(c*(smoothstep(1.02,1.6,l)+.10*smoothstep(.55,1.,l)),1.); }`);
 const blP = pass({ src: { value: null }, dir: { value: new THREE.Vector2() } }, `uniform sampler2D src; uniform vec2 dir; varying vec2 vUv; void main(){ vec3 a=vec3(0.); float w=0.; for(int i=-7;i<=7;i++){ float k=exp(-float(i*i)/22.); a+=texture2D(src,vUv+dir*float(i)).rgb*k; w+=k; } gl_FragColor=vec4(a/w,1.); }`);
 const outP = pass({ src: { value: rtD.texture }, nd: { value: rtN.texture }, bl: { value: rtB1.texture }, res, inv: { value: new THREE.Matrix4() }, prev: { value: new THREE.Matrix4() }, cp: { value: new THREE.Vector3() }, fwd: { value: new THREE.Vector3() }, mb: { value: 0 },
-  sat: { value: 1.15 }, con: { value: 1.08 }, gain: { value: new THREE.Color(1, 1, 1) }, lift: { value: new THREE.Color(0, 0, 0) }, vig: { value: 0.42 }, bloom: { value: 0.3 }, fr: { value: 0 }, fade: { value: 0 }, gam: { value: 1 } },
-`uniform sampler2D src, nd, bl; uniform vec2 res; uniform mat4 inv, prev; uniform vec3 cp, fwd, gain, lift; uniform float mb, sat, con, vig, bloom, fr, fade, gam; varying vec2 vUv;
+  sat: { value: 1.15 }, con: { value: 1.08 }, gain: { value: new THREE.Color(1, 1, 1) }, lift: { value: new THREE.Color(0, 0, 0) }, vig: { value: 0.42 }, bloom: { value: 0.3 }, fr: { value: 0 }, fade: { value: 0 }, gam: { value: 1 }, weave: { value: .012 } },
+`uniform sampler2D src, nd, bl; uniform vec2 res; uniform mat4 inv, prev; uniform vec3 cp, fwd, gain, lift; uniform float mb, sat, con, vig, bloom, fr, fade, gam, weave; varying vec2 vUv;
   float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
   vec3 toS(vec3 c){ return mix(c*12.92, 1.055*pow(max(c,0.),vec3(1./2.4))-.055, step(.0031308,c)); }
   void main(){ vec3 c; vec2 vel=vec2(0.);
@@ -99,10 +99,10 @@ const outP = pass({ src: { value: rtD.texture }, nd: { value: rtN.texture }, bl:
     vec3 b=texture2D(bl,vUv).rgb; c=1.-(1.-min(c,1.))*(1.-min(b*bloom,1.));
     c=toS(c); c=pow(max(c,0.),vec3(gam))*gain+lift; float l=dot(c,vec3(.299,.587,.114)); c=mix(vec3(l),c,sat); c=(c-.5)*con+.5;
     vec2 q=vUv-.5; float v=dot(q*vec2(1.12,1.),q*vec2(1.12,1.)); c*=1.-vig*smoothstep(.08,.55,v);
-    float g=sin((gl_FragCoord.x+gl_FragCoord.y)*2.1*1080./res.x*.5)*sin((gl_FragCoord.x-gl_FragCoord.y)*2.1*1080./res.x*.5); c+=g*.012*(1.-l); // faint canvas weave in the darks
+    float g=sin((gl_FragCoord.x+gl_FragCoord.y)*2.1*1080./res.x*.5)*sin((gl_FragCoord.x-gl_FragCoord.y)*2.1*1080./res.x*.5); c+=g*weave*(1.-l); // faint canvas weave in the darks
     c+=(h(gl_FragCoord.xy*.7+fr*13.)-.5)*.014; c=mix(c,vec3(1.),fade); gl_FragColor=vec4(c,1.); }`);
 
-export const setGrade = (g) => { const u = outP.u; for (const k of ['sat', 'con', 'vig', 'bloom', 'fade', 'gam']) if (g[k] !== undefined) u[k].value = g[k]; u.gain.value.set(...(g.gain || [1, 1, 1])); u.lift.value.set(...(g.lift || [0, 0, 0])); };
+export const setGrade = (g) => { const u = outP.u; for (const k of ['sat', 'con', 'vig', 'bloom', 'fade', 'gam', 'weave']) if (g[k] !== undefined) u[k].value = g[k]; u.gain.value.set(...(g.gain || [1, 1, 1])); u.lift.value.set(...(g.lift || [0, 0, 0])); };
 export const setDof = (focus, amt) => { dofP.u.focus.value = focus; dofP.u.amt.value = amt * MN / 1080; };
 /** post: ink/contact-shadow uniforms, and an optional extra pass between ink and lens blur (gets the picture, the normal/depth buffer, and a target to draw into) */
 export const post = { u: inkP.u, extra: null, pass, rtN }; const rtX = { t: null };

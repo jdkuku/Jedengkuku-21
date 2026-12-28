@@ -6,11 +6,11 @@ const T = {}; for (const k in CAST) T[k] = new Toon(scene, CAST[k]);
 // frames: 4 per character = full body, then three expression close-ups
 const S = {
   nestor: [{ ex: 'calm', R: 'point', L: 'hip', hr: -.04 }, { ex: 'smirk' }, { ex: 'sly', R: 'chin' }, { ex: 'joy' }],
-  bong: [{ ex: 'laugh', open: 1, L: 'belly', R: 'wave' }, { ex: 'grin' }, { ex: 'puzzled', R: 'chin' }, { ex: 'shock' }],
+  bong: [{ ex: 'laugh', open: 1, L: 'belly', R: 'wave' }, { ex: 'grin' }, { ex: 'rage', mad: 1 }, { ex: 'shock' }],
   tess: [{ ex: 'joy', R: 'up', L: 'up' }, { ex: 'bigsmile' }, { ex: 'gasp', L: 'cheek', R: 'cheek' }, { ex: 'laugh', open: 1 }],
   kiko: [{ ex: 'joy', R: 'up', L: 'hip' }, { ex: 'grin' }, { ex: 'shock' }, { ex: 'wow' }],
   lipat: [{ ex: "gasp", L: "cheek", R: "hang" }, { ex: "wow" }, { ex: "sly" }, { ex: "joy" }],
-  puring: [{ ex: 'bigsmile', L: 'hip', R: 'wave' }, { ex: 'smile' }, { ex: 'gasp' }, { ex: 'joy' }] };
+  puring: [{ ex: 'bigsmile', L: 'hip', R: 'wave' }, { ex: 'smile' }, { ex: 'rage', mad: 1 }, { ex: 'joy' }] };
 const O = Object.keys(S), top = { nestor: 1.76, bong: 1.80, tess: 1.80, kiko: 1.30, puring: 1.76, lipat: 1.74 };
 export const frame = (f) => { const k = O[Math.floor(f / 4)], i = f % 4; for (const n in T) T[n].root.visible = n === k; T[k].pose({ x: 0, ry: i ? 0 : .14, ...S[k][i] });
   const h = top[k], sm = k === 'kiko', full = i === 0, y = full ? h * .5 + .03 : h - (sm ? .33 : .40), span = full ? h * 1.16 : (sm ? .84 : 1.05), d = 6; camera.position.set(0, y + .12, d); camera.lookAt(0, y, 0); 
