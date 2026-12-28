@@ -41,3 +41,6 @@ pk = np.abs(vo).max(); mix = vo + lim(fx, pk * .95) + mu; mix = lim(mix, pk * 1.
 p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_s24le', OUT], stdin=subprocess.PIPE); p.communicate(mix.astype(np.float32).tobytes())
 f2 = lambda x, m: 20 * np.log10(np.sqrt((x[m] ** 2).mean()) / VR + 1e-9); q = np.repeat(act, 960); q = np.pad(q, (0, N - len(q)))
 print(f'{len(C)} effects = {len(C) / D * 10:.1f} per 10 s; under speech: effects {f2(fx, q):.1f} dB, music {f2(mu, q):.1f} dB; in the gaps: music {f2(mu, ~q):.1f} dB')
+if os.environ.get('CHECK'):  # half-second windows in which the effects come within CHECK dB of the voice while someone speaks, or the sound is empty
+    h = SR // 2; q2 = lambda x: np.sqrt((x[:N // h * h].reshape(-1, h, 2) ** 2).mean((1, 2))) + 1e-9; a, b, c = q2(vo), q2(fx), q2(mu); sp = q[:N // h * h].reshape(-1, h).mean(1) > .6; d = 20 * np.log10(b / a)
+    print('loud effects under speech:', [(round(i / 2, 1), round(float(d[i]), 1), '+'.join(n for t, n, *_ in C if i / 2 - .45 < t < i / 2 + .45)) for i in np.argsort(-np.where(sp, d, -99))[:24] if d[i] > -float(os.environ['CHECK'])]); print('no music and no voice at:', [round(i / 2, 1) for i in range(len(a)) if 20 * np.log10(max(a[i], b[i], c[i]) / VR) < -34])
