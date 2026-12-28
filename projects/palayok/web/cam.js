@@ -1,0 +1,2 @@
+// wide pictures: hh = half HEIGHT of the picture at the thing looked at (c); az = side the camera stands on (0 = front), el = height angle, v = lens
+export const fit = (t, d, c, az, el, hh, v, o = {}) => { const D = hh / Math.tan(v * Math.PI / 360), a = [Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)], z = o.z ?? .10, sd = o.sd ?? .05, up = o.up ?? 0; return { t, d, v, b: 2.2, r: 0, u: 0, p: c.map((q, i) => q + a[i] * D), l: c, c, dp: [-a[0] * z + Math.cos(az) * sd, -a[1] * z + up, -a[2] * z - Math.sin(az) * sd], ...o }; };

@@ -22,3 +22,28 @@
 - Refill every one to several days, at about half full; cover against evaporation and mosquitoes; works better in loose soil than in heavy clay.
 - Unglazed pot needed because water passes through the porous wall. That paint or glaze blocks it follows from this; no source tested painted pots.
 - Described in the Chinese farming text Fan Shengzhi shu, 1st century BC.
+
+## Code
+
+16:9, 1920x1080, 30 fps. The engine and the characters come from `../bote/web`, shared helpers from `../tubo/web`; this film adds:
+
+| File | What it does |
+|---|---|
+| `web/story.js` | picks the chapter for a moment, camera keys with cuts, the frame loop |
+| `web/ch1.js` ... | one file per chapter: acting, props and light, every gesture on its spoken word |
+| `web/stage.js` | shared by all chapters: hide everything, pose people, marks, fireflies |
+| `web/light.js` | night, yard lamp, hot day, day, dusk |
+| `web/yard.js`, `trees.js`, `plants.js`, `pots.js` | Lola Puring's back yard, trees, vegetables that grow and wilt, clay pots and tools |
+| `web/under.js` | the ground cut open: soil, pots in section with water, roots, water pulled out |
+| `web/mats.js`, `sky.js`, `world.js`, `cam.js` | surfaces, sky, mesh helpers, camera framing |
+| `web/cast2.js` | the neighbours dressed for this story; `mad: 0..1` in a pose turns a face violet with anger |
+| `cues.py` | sound effects and music, mixed by `../bote/mix.py` |
+
+```
+S=/tmp/x ./stills.sh name shots                      # one still from the middle of every shot
+./render_all.sh frames 0-10284                       # 4 browsers, continues where it stopped
+PROJ=. python3 ../bote/mix.py voice.wav sfx music mix.wav 342.83
+./finish.sh frames mix.wav palayok.mp4 342.83        # captions + sound, -14 LUFS
+```
+
+Not in the repo: the voiceover, `web/timing.json`, sounds and renders. Music: FreeCol soundtrack by Alexander Zhelanov, CC BY 4.0 (credit wherever the video is published); effects CC0.

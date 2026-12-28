@@ -2,13 +2,13 @@
 // thin screen-space ink on the world, camera motion blur, bloom, cool-shadow grade.
 import * as THREE from './lib/three.module.js';
 export const Q = new URLSearchParams(location.search);
-export const W = +(Q.get('w') || 1080), H = Math.round(W * 16 / 9);
+export const AR = +(Q.get('ar') || 9 / 16), W = +(Q.get('w') || 1080), H = Math.round(W / AR), MN = Math.min(W, H); // ar = width / height (portrait by default)
 export const canvas = document.getElementById('c');
 export const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.NoToneMapping;
 export const scene = new THREE.Scene();
-export const camera = new THREE.PerspectiveCamera(40, 9 / 16, 0.05, 600);
+export const camera = new THREE.PerspectiveCamera(40, AR, 0.05, 600);
 export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -47,13 +47,20 @@ export const inkCol = hullU.inkC;
 export const hullSmall = hullMat.clone(); hullSmall.uniforms = hullU; hullSmall.vertexShader = hullMat.vertexShader.replace('mv.xyz += n*w;', 'w *= clamp(length(modelMatrix[0].xyz)*.62, .12, 1.); mv.xyz += n*w;');
 // white head: never lit by the scene, only a fixed soft shade + a per-scene tint
 export const faceTint = { value: new THREE.Color(1, 1, 1) };
-export const headMat = new THREE.ShaderMaterial({ uniforms: { tint: faceTint },
-  vertexShader: `varying vec3 vN; void main(){ vN = normalize(normalMatrix*normal); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader: `uniform vec3 tint; varying vec3 vN; void main(){ vec3 n = normalize(vN); float s = dot(n, normalize(vec3(-.38,.5,.72)));
-    vec3 c = mix(vec3(.50,.49,.60), vec3(.965,.96,.975), smoothstep(-.42,.42,s)); c = mix(c*vec3(.72,.71,.8), c, smoothstep(.0,.42,n.z)); gl_FragColor = vec4(c*tint,1.); }` });
+/** one lamp that also reaches the white heads (colour black = off): position in the world, colour, reach in metres */ export const headLamp = { p: { value: new THREE.Vector3() }, c: { value: new THREE.Color(0, 0, 0) }, r: { value: 3 } };
+export const headMat = new THREE.ShaderMaterial({ uniforms: { tint: faceTint, lampP: headLamp.p, lampC: headLamp.c, lampR: headLamp.r, mad: { value: 0 } },
+  vertexShader: `varying vec3 vN, vWN, vW; varying float vY; void main(){ vY = normal.y; vN = normalize(normalMatrix*normal); vWN = normalize(mat3(modelMatrix)*normal); vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
+  fragmentShader: `uniform vec3 tint, lampP, lampC; uniform float lampR, mad; varying vec3 vN, vWN, vW; varying float vY; void main(){ vec3 n = normalize(vN); float s = dot(n, normalize(vec3(-.38,.5,.72)));
+    vec3 c = mix(vec3(.50,.49,.60), vec3(.965,.96,.975), smoothstep(-.42,.42,s)); c = mix(c*vec3(.72,.71,.8), c, smoothstep(.0,.42,n.z)); if (mad > 0.) c = mix(c, c*vec3(.60,.25,.90)+vec3(.03,.0,.06)*n.z, smoothstep(-.14,.14,mad*1.32-.16-(vY*.5+.5))); vec3 L = lampP-vW; float ld = length(L), la = smoothstep(-.35,.75,dot(normalize(vWN),L/max(ld,.001)))*pow(clamp(1.-ld/lampR,0.,1.),1.3); gl_FragColor = vec4(c*tint + c*lampC*la,1.); }` });
+
+/** a head of its own that can turn violet with anger: same shared light, own mad 0..1 (rises from the chin) */ export const headMatOwn = () => { const m = new THREE.ShaderMaterial({ vertexShader: headMat.vertexShader, fragmentShader: headMat.fragmentShader }); m.uniforms = { ...headMat.uniforms, mad: { value: 0 } }; return m; };
 
 // ---------- normal/depth pass ----------
-const ndVS = `varying vec3 vN; varying float vD; void main(){ vN = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position,1.); vD=-mv.z; gl_Position = projectionMatrix*mv; }`;
+const ndVS = `varying vec3 vN; varying float vD; void main(){ vec4 p = vec4(position,1.); vec3 n = normal;
+#ifdef USE_INSTANCING
+ p = instanceMatrix*p; n = mat3(instanceMatrix)*n;
+#endif
+ vN = normalize(normalMatrix*n); vec4 mv = modelViewMatrix*p; vD=-mv.z; gl_Position = projectionMatrix*mv; }`;
 const ndWorld = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: ndVS, fragmentShader: `varying vec3 vN; varying float vD; void main(){ vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; gl_FragColor=vec4(n*.5+.5,vD); }` });
 const ndChar = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: ndVS, fragmentShader: `varying float vD; void main(){ gl_FragColor=vec4(0.,0.,0.,vD); }` });
 // ---------- targets ----------
@@ -65,13 +72,13 @@ const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), fsG = new THREE.
 const VS = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`;
 const pass = (u, fsh) => { const s = new THREE.Scene(); const m = new THREE.Mesh(fsG, new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: fsh, depthTest: false, depthWrite: false })); m.frustumCulled = false; s.add(m); s.u = u; return s; };
 const res = { value: new THREE.Vector2(W, H) };
-const inkP = pass({ col: { value: rtC.texture }, nd: { value: rtN.texture }, res, px: { value: 1.35 * W / 1080 }, wInk: { value: 1 }, ao: { value: 0 } }, `uniform sampler2D col, nd; uniform vec2 res; uniform float px, wInk, ao; varying vec2 vUv;
+const inkP = pass({ col: { value: rtC.texture }, nd: { value: rtN.texture }, res, px: { value: 1.35 * MN / 1080 }, wInk: { value: 1 }, ao: { value: 0 } }, `uniform sampler2D col, nd; uniform vec2 res; uniform float px, wInk, ao; varying vec2 vUv;
   float edge(vec2 uv){ vec4 c=texture2D(nd,uv); if(dot(c.rgb,c.rgb)<.01) return 0.; float d=c.a; vec3 n=c.rgb*2.-1.; float e=0.; float rr=px*clamp(6./d,.75,1.9);
     for(int i=0;i<8;i++){ float a=float(i)*.785398; vec2 o=vec2(cos(a),sin(a))*rr/res; vec4 s=texture2D(nd,uv+o); float ds=s.a; bool ch=dot(s.rgb,s.rgb)<.01;
       if(ch && ds>0.) continue; if(ch) ds=1e4; e+=.5*smoothstep(.012,.035,(ds-d)/d); if(!ch && abs(ds-d)/d<.05) e+=.34*smoothstep(.86,.6,dot(n,s.rgb*2.-1.)); }
     return min(e,1.)*(1.-smoothstep(45.,130.,d)*.75); }
   // soft contact shadow: how much nearer both neighbours are than a flat surface would be (1/depth is linear on a plane)
-  float occ(vec2 uv){ vec4 c=texture2D(nd,uv); if(dot(c.rgb,c.rgb)<.01||c.a<=0.) return 0.; float i0=1./c.a, s=0., k=clamp(3.2/c.a,.35,2.6)*res.x/1080.;
+  float occ(vec2 uv){ vec4 c=texture2D(nd,uv); if(dot(c.rgb,c.rgb)<.01||c.a<=0.) return 0.; float i0=1./c.a, s=0., k=clamp(3.2/c.a,.35,2.6)*min(res.x,res.y)/1080.;
     for(int i=0;i<8;i++){ float a=float(i)*.785398+.3, r=(i<4?9.:22.)*k; if(i>=4) a+=.39; vec2 o=vec2(cos(a),sin(a))*r/res; float d1=texture2D(nd,uv+o).a, d2=texture2D(nd,uv-o).a; if(d1<=0.) d1=c.a; if(d2<=0.) d2=c.a; float q=1.; if(d1<c.a*.86||d2<c.a*.86) q=.25; s+=q*smoothstep(.004,.07,(.5*(1./d1+1./d2)-i0)*c.a); } return s/8.; }
   void main(){ vec3 c=texture2D(col,vUv).rgb; float e=wInk>0.?edge(vUv)*wInk:0.; if(ao>0.) c*=1.-ao*min(1.,occ(vUv)*1.6)*vec3(.90,.94,.86); gl_FragColor=vec4(mix(c, c*.10+vec3(.006,.004,.006), e*.92),1.); }`);
 const dofP = pass({ src: { value: rtI.texture }, nd: { value: rtN.texture }, res, focus: { value: 5 }, amt: { value: 0 } }, `uniform sampler2D src, nd; uniform vec2 res; uniform float focus, amt; varying vec2 vUv;
@@ -96,7 +103,7 @@ const outP = pass({ src: { value: rtD.texture }, nd: { value: rtN.texture }, bl:
     c+=(h(gl_FragCoord.xy*.7+fr*13.)-.5)*.014; c=mix(c,vec3(1.),fade); gl_FragColor=vec4(c,1.); }`);
 
 export const setGrade = (g) => { const u = outP.u; for (const k of ['sat', 'con', 'vig', 'bloom', 'fade', 'gam']) if (g[k] !== undefined) u[k].value = g[k]; u.gain.value.set(...(g.gain || [1, 1, 1])); u.lift.value.set(...(g.lift || [0, 0, 0])); };
-export const setDof = (focus, amt) => { dofP.u.focus.value = focus; dofP.u.amt.value = amt * W / 1080; };
+export const setDof = (focus, amt) => { dofP.u.focus.value = focus; dofP.u.amt.value = amt * MN / 1080; };
 /** post: ink/contact-shadow uniforms, and an optional extra pass between ink and lens blur (gets the picture, the normal/depth buffer, and a target to draw into) */
 export const post = { u: inkP.u, extra: null, pass, rtN }; const rtX = { t: null };
 let list = null; export const rescan = () => { list = null; };

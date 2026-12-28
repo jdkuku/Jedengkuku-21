@@ -1,0 +1,4 @@
+#!/bin/bash
+# render_all.sh <frames dir> <a-b> [w=1920] [extra query]: 4 browsers, continues where it stopped
+D="$(cd "$(dirname "$0")" && pwd)"; export PROJ="$D:$D/../tubo"; cd "$D/../bote"
+for j in 0 1 2 3; do RESUME=1 JOB=$j/4 node render.mjs "$1" "$2" ${3:-1920} 1 "&ar=1.7777778$4" > "$1.$j.log" 2>&1 & done; wait; ls "$1" | grep -c 'jpg$'; grep -h ERR "$1".*.log | head -3
