@@ -14,8 +14,45 @@ s(hoy, 'm:098', -10); s(hoy + .01, 'g:impactPlank_medium_001', -10); s(ul2 - .02
 s(pin, 'm:092', -15, cut=.8, fade=.2); s(iba - .04, 'g:water_flow-1', -13, cut=1.3, fade=.3); s(tub - .02, 'm:045', -11); s(tub + .02, 'g:drum-1', -14, cut=.5, fade=.2)
 s(hin - .02, 'g:chime-1', -16, cut=1.0, fade=.4); s(hin + .05, 'm:052', -12); s(mas - .04, 'm:010', -13); s(mal, 'm:143', -11); s(mal + .02, 'g:impactMetal_light_001', -14)
 s(kay + .14, 'g:splash-3', -8, cut=.7, fade=.2, pan=-.2); s(kay + .16, 'm:087', -13); s(kay + .32, 'g:frog-1', -9, cut=.7, fade=.1, pan=-.2); s(yo + .04, 'g:gasp-1', -12)
+# --- 19 s: the pipe, the ball
+may, pat, mag, bol, wal, ssy, han, tot, sik, fir, rai = w('may', 21), w('patayong'), w('magaan'), w('bola'), w('walang'), w('saysay'), w('hanggang'), w('totoo'), w('sikreto'), w('first-flush'), w('rain')
+s(w('t-pipe'), 'g:impactMetal_light_002', -12); s(w('alulod') - .05, 'm:052', -13); s(w('alulod') + .1, 'g:water_flow-3', -17, cut=1.2, fade=.3); s(pat, 'm:050', -12); s(w('tubo', 21) - .04, 'g:glass_002', -13); s(w('tubo', 21), 'm:143', -15)
+s(mag + .02, 'g:pop-1', -12); s(bol, 'm:088', -12); s(bol + .42, 'g:splash-5', -13, cut=.5, fade=.15); s(w('loob', 23) + .34, 'g:drip-1', -12); s(wal - .04, 'm:045', -12); s(ssy, 'g:laugh-1', -16, cut=.75, fade=.2, pan=.4); s(ssy + .05, 'm:116', -17, cut=.7, fade=.2)
+s(han, 'm:096', -14); s(w('malaman') + .3, 'm:138', -18, cut=1.0, fade=.1); s(tot, 'm:036', -12); s(w('ang', 27.6), 'g:breath-1', -15, cut=.6, fade=.2); s(sik, 'm:095', -13); s(sik + .45, 'g:drumroll-1', -17, cut=.75, fade=.05)
+s(fir, 'm:029', -9); s(fir + .02, 'g:jingles_STEEL02', -15, cut=1.2, fade=.4); s(rai - .02, 'm:030', -10); s(rai + .05, 'g:crowd-1', -17, cut=1.0, fade=.3); s(w('diverter') + .1, 'm:144', -13)
+# --- 31 s: the first rain washes the roof and falls down the pipe
+sa2, buh, dum, mun, ali, dah, dmi, gal, kap, nap, tu2 = w('sa', 31), w('buhos'), w('dumidiretso'), w('muna'), w('alikabok'), w('dahon'), w('dumi', 36), w('galing'), w('kapag'), w('napuno'), w('tubo', 39)
+s(sa2 - .05, 'm:146', -14, cut=2.0, fade=.6); s(w('unang', 31), 'm:052', -13); s(buh - .05, 'g:water_flow-2', -13, cut=1.4, fade=.3); s(buh + .2, 'g:leaves-2', -14, cut=.8, fade=.2)
+s(dum - .02, 'm:092', -12, cut=1.1, fade=.2); s(dum + .12, 'g:scream-1', -15, cut=.8, fade=.2); s(mun + .02, 'g:water_flow-1', -14, cut=1.0, fade=.3)
+for i in range(3): s(w('ibaba', 33) + .16 + i * .15, f'g:splash-{i + 1}', -13, cut=.45, fade=.12)
+s(ali, 'g:pop-2', -11); s(ali + .04, 'g:cloth2', -14); s(dah, 'g:pop-3', -11); s(dah + .04, 'g:leaves-3', -14, cut=.5, fade=.15); s(dmi, 'g:pop-4', -11); s(dmi + .04, 'g:squish-1', -12)
+s(gal - .02, 'm:093', -16, cut=.8, fade=.2); s(w('bubong'), 'g:impactTin_medium_001', -13); s(w('bubong') + .32, 'g:impactTin_medium_003', -15)
+s(kap + .02, 'g:bubbles-1', -13, cut=1.0, fade=.2); s(nap - .02, 'm:113', -15, cut=.9, fade=.15); s(tu2, 'm:037', -12)
+# --- the ball rises and shuts the way
+uma, par, isa, kay2, pur, tb2, pum, tan = w('umaangat'), w('para', 40), w('isara'), w('kaya', 42), w('purong'), w('tubig', 43), w('pumapasok'), w('tangke')
+s(uma, 'm:114', -14, cut=1.0, fade=.15); s(uma + .1, 'g:bubbles-3', -14, cut=.9, fade=.2); s(isa + .12, 'g:doorClose_1', -8); s(isa + .12, 'g:impactMetal_medium_001', -11); s(isa + .16, 'g:squish-3', -14)
+for i in range(3): s(w('dumi', 41) + i * .19, f'g:impactSoft_medium_00{i}', -14)
+s(kay2 + .02, 'g:chime-2', -15, cut=1.1, fade=.4); s(kay2 + .06, 'g:water_flow-3', -13, cut=1.4, fade=.3); s(pur, 'm:145', -13); s(tb2, 'g:pour-1', -12, cut=1.8, fade=.4); s(pum, 'm:050', -13); s(pum + .3, 'g:bubbles-2', -15, cut=.8, fade=.2); s(tan, 'g:magic-1', -14, cut=.8, fade=.3); s(tan + .05, 'g:clap-2', -16, cut=.7, fade=.2)
+# --- 46 s: Bong looks in the drum
+tek, lin, nah, ib2, put, hi5, nak = w('teka'), w('linaw'), w('nahuli'), w('ibaba', 49), w('putik'), w('hindi', 50), w('nakapasok')
+s(tek, 'm:098', -10); s(tek + .03, 'g:gasp-1', -14); s(lin + .02, 'm:143', -13); s(lin + .27, 'm:052', -14); s(w('drum') + .28, 'g:duck-1', -13, cut=.5, fade=.1); s(w('drum') + .32, 'm:087', -15)
+s(nah, 'g:chime-1', -17, cut=.9, fade=.4); s(ib2 - .02, 'm:010', -13); s(put, 'g:gate-1', -9, cut=.6, fade=.15); s(put + .01, 'g:impactMetal_heavy_001', -11); s(put + .30, 'm:117', -16, cut=.7, fade=.2)
+s(hi5, 'm:046', -13); s(nak + .15, 'g:impactPunch_medium_001', -11); s(nak + .18, 'm:089', -14); s(51.90, 'g:laugh-2', -14, cut=.8, fade=.25, pan=-.3)
+# --- 52 s: the rain stops
+pag, kul, pun, da2, dr2, hab2, kum, lns, kmn = w('pagtila'), w('kulay'), w('puno'), w('dahon', 55), w('drum', 56), w('habang', 56), w('kumikinang'), w('linis'), w('kay', 58)
+s(pag + .05, 'g:bird-1', -14, cut=1.4, fade=.3, pan=-.4); s(pag + .16, 'g:magic-2', -14, cut=1.2, fade=.4); s(w('ulan', 53), 'g:bird-3', -16, cut=1.0, fade=.3, pan=.4); s(kul - .02, 'm:045', -12); s(w('putik', 54), 'g:squish-2', -13); s(pun + .05, 'g:splash-4', -13, cut=.5, fade=.15); s(pun + .06, 'm:088', -14); s(pun + .40, 'g:frog-1', -9, cut=.6, fade=.1); s(da2 + .1, 'g:drip-2', -13); s(dr2 - .04, 'm:050', -13); s(dr2 + .2, 'm:189', -17, cut=.9, fade=.3)
+s(hab2, 'g:pour-1', -14, cut=1.6, fade=.4); s(kum, 'm:144', -11); s(kum + .3, 'm:143', -14); s(lns, 'g:chime-3', -13, cut=1.0, fade=.4); s(kmn, 'm:036', -14); s(w('nestor', 58.9) + .14, 'm:010', -13)
+# --- 60 s: the next rain, everybody waits
+kya, sus, bum, ul3, hdi, ntk = w('kaya', 59), w('susunod'), w('bumuhos'), w('ulan', 61), w('hindi', 62), w('nagtaka')
+s(kya + .05, 'm:096', -15); s(sus, 'g:thunder-1', -13, cut=2.2, fade=.6)
+for i in range(4): s(bum + i * .09, f'g:splash-{i % 4 + 1}', -12, cut=.6, fade=.15, pan=(-.4, -.1, .2, .4)[i])
+s(bum - .02, 'g:water_flow-2', -12, cut=2.0, fade=.4)
+for i in range(6): s(ul3 - .1 + i * .20, f'g:clock_tick-{i % 2 + 1}', -11, cut=.18, pan=(-.4, .4)[i % 2])
+s(hdi - .1, 'm:126', -15, cut=.9, fade=.3); s(ntk, 'g:crowd-1', -14, cut=1.0, fade=.3); s(ntk + .02, 'g:drum-1', -11, cut=.6, fade=.2); s(ntk + .10, 'g:jingles_STEEL02', -14, cut=1.0, fade=.35)
 # a soft air pass under each fast camera move (peak on the middle of the move)
-mv = [una + .07, ula + .05, hab + .17, lah - .16, 5.63, aga + .05, bon + .05, mul + .29, hoy + .01, say + .11, bki + .11, iba - .03, hin + .04, mas + .08, kay + .09]
+mv = [una + .07, ula + .05, hab + .17, lah - .16, 5.63, aga + .05, bon + .05, mul + .29, hoy + .01, say + .11, bki + .11, iba - .03, hin + .04, mas + .08, kay + .09, w('sa', 18.8) + .1, may + .09, mag + .05, w('mukhang') + .07, han + .09, w('ang', 27.6) + .05, fir + .1, sa2 + .07, dum + .05, mun + .14, ali + .06, dah + .07, dmi - .01, gal + .19, kap + .09, uma + .07, par + .1, kay2 + .07, tb2 + .08, tan + .1, tek + .04, lin + .03, nah + .06, ib2 + .12, hi5 + .06, 51.98, pag + .24, kul + .1, pun + .08, dr2 + .1, hab2 + .09, lns + .08, kmn + .1, kya + .07, bum + .11, hdi + .11, 63.48]
 for i, t in enumerate(mv): s(t, ('m:001', 'm:008', 'm:002', 'm:005', 'm:009', 'm:003')[i % 6], -15 if i % 3 else -13, al='pk', pan=(-.35, .35)[i % 2])
-# beds: (film start, film end, file, start in file, level, fade in, fade out); music in one piece, a real rain recording looped under it
-M = [(0, D, 'rainy-day.ogg', 6.0, -20.5, .03, .05)] + [(i * 9.4, min(D, i * 9.4 + 10.6), 'g:rain-2', .1, -24, .03 if i == 0 else 1.2, 1.2 if i * 9.4 + 10.6 < D else .05) for i in range(8) if i * 9.4 < D - .5]
+# beds: (film start, film end, file, start in file, level, fade in, fade out); music in one piece, a real rain recording looped under it while it rains
+stop, back = (pag + .30, bum - .50) if D > 60 else (D, D)
+def rain(a, b): return [(a + i * 9.4, min(b, a + i * 9.4 + 10.6), 'g:rain-2', .1, -24, (.03 if a == 0 else .6) if i == 0 else 1.2, 1.2 if a + i * 9.4 + 10.6 < b else (.05 if b >= D else .7)) for i in range(8) if a + i * 9.4 < b - .5]
+M = [(0, D, 'rainy-day.ogg', 6.0, -20.5, .03, .05)] + rain(0, stop) + (rain(back, D) if back < D else [])

@@ -7,7 +7,7 @@ for w in D:
     if w['w'].startswith('"'): q=True
     I.append({**w,'q':q})
     if w['w'].endswith('"'): q=False
-cl=lambda s: re.sub(r'["—,();]','',s).rstrip('.') if not s.endswith('…') else s
+cl=lambda s: re.sub(r'["—,();]','',s).rstrip('.') if not s.endswith('…') else s.replace('"','')
 stop=lambda s: bool(re.search(r'[.!?…—,;][")]?$',s)); G=[];i=0
 P={'ang','ng','sa','si','ni','na','at','ay','nang','may','mga','o','pa','ba','ka','mo'} - {'ka','mo','ba','pa'}
 base=lambda w: re.sub(r"[^a-z'-]",'',w.lower())

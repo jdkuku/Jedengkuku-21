@@ -6,13 +6,15 @@ Mang Nestor lets the first minutes of rain run off through the lower pipe while 
 - `web/rain.js` falling rain, splashes, puddles, running water (all driven by film time)
 - `web/kanto.js` the two homes, fence, gutters, pipe rig, drums, street, frog, ducks
 - `web/things.js` gabi leaf, five-minute timer, upside-down payong, signs
-- `web/story.js` camera and acting, cued to the measured start of each spoken word
+- `web/pipe.js` see-through pipes, the floating ball, the dust/leaf/mud characters, the clear drum, the kanto's own pipe rigs, rainbow
+- `web/story.js` camera and acting for 0-19 s, cued to the measured start of each spoken word
+- `web/rest.js` camera and acting for 19-64 s, ending on a move that loops to the first frame
 - `cues.py` sound cues and music (recorded sounds only)
 
 `web/timing.json` (word times and mouth loudness) is made from the voice file and is not in git.
 
 Stills: `S=<work dir> PROJ=<this folder> ../bote/stills.sh NAME 0,60,120`
-All frames: `./render_all.sh <frames dir> 0-563`
+All frames: `./render_all.sh <frames dir> 0-1919`
 Sound and finish: `../bote/mix.py`, `../bote/finish.sh`
 
 Music: "Rainy Day" from FreeCol by Alexander Zhelanov and Stian Grenborgen, CC BY 4.0. Sound effects: CC0 libraries.
