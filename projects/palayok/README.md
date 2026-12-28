@@ -1,0 +1,24 @@
+# Ang Ibinabaon ni Lola Puring (long form)
+
+16:9, 1920x1080, 30 fps, about 5 minutes. Same cast, kanto and realistic look as `../tubo`. `script.txt` is the exact narration; the voice recording must match it word for word.
+
+| # | Chapter | On screen | New to build |
+|---|---|---|---|
+| 1 | Hook | Night garden, covered flashlight, something goes into the ground; flash of Bong's shocked face | Lola's back garden, night light |
+| 2 | Tsismis | The rumour grows from palayok to jewels to gold to a pirate chest; Bong falls off the chairs | thought bubbles as real objects, stacked chairs |
+| 3 | Hatinggabi | Bong crawls under the fence with a pot on the head, digs, opens the palayok: water; Lola with the tsinelas | dig hole, palayok, shovel |
+| 4 | Tag-init | Cracked ground, wilted plants, two-pail ration, Lola's green garden and hammock | wilting plants, hammock, dry look |
+| 5 | Sa ilalim ng lupa | Cutaway soil, zoom into the clay pores, water drawn out by dry soil and stopping in wet soil, roots hugging the pot | cutaway set, pore close-up, roots |
+| 6 | Gumaya si Bong | Shiny red painted pot, still full after a week; paint covers the pores | painted pot |
+| 7 | Tatlong tandaan | Bare clay, bury to the neck and plant within a handspan, cover it; old book | lid, handspan, old book |
+| 8 | Ang tunay na dahilan | Lola looks left and right: it is hot in the morning | none |
+| 9 | Wakas | Whole kanto digs at night, new neighbour whispers "ginto yata"; last small pot glows | new neighbour, glowing pot |
+
+## Facts used, and where they come from
+
+- Water leaves the pot only when the soil around it dries, and stops when the soil is wet: University of Arizona Cooperative Extension (az1911), UC Master Gardeners.
+- Water saved: 50-70 % against conventional or can watering (same sources). The script says "mahigit kalahati" and "puwedeng".
+- Reach: about twice the pot's width, 20-30 cm between pots (Arizona, NDSU Extension). The script says one handspan.
+- Refill every one to several days, at about half full; cover against evaporation and mosquitoes; works better in loose soil than in heavy clay.
+- Unglazed pot needed because water passes through the porous wall. That paint or glaze blocks it follows from this; no source tested painted pots.
+- Described in the Chinese farming text Fan Shengzhi shu, 1st century BC.
