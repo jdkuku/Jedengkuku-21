@@ -65,12 +65,15 @@ const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), fsG = new THREE.
 const VS = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`;
 const pass = (u, fsh) => { const s = new THREE.Scene(); const m = new THREE.Mesh(fsG, new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: fsh, depthTest: false, depthWrite: false })); m.frustumCulled = false; s.add(m); s.u = u; return s; };
 const res = { value: new THREE.Vector2(W, H) };
-const inkP = pass({ col: { value: rtC.texture }, nd: { value: rtN.texture }, res, px: { value: 1.35 * W / 1080 } }, `uniform sampler2D col, nd; uniform vec2 res; uniform float px; varying vec2 vUv;
+const inkP = pass({ col: { value: rtC.texture }, nd: { value: rtN.texture }, res, px: { value: 1.35 * W / 1080 }, wInk: { value: 1 }, ao: { value: 0 } }, `uniform sampler2D col, nd; uniform vec2 res; uniform float px, wInk, ao; varying vec2 vUv;
   float edge(vec2 uv){ vec4 c=texture2D(nd,uv); if(dot(c.rgb,c.rgb)<.01) return 0.; float d=c.a; vec3 n=c.rgb*2.-1.; float e=0.; float rr=px*clamp(6./d,.75,1.9);
     for(int i=0;i<8;i++){ float a=float(i)*.785398; vec2 o=vec2(cos(a),sin(a))*rr/res; vec4 s=texture2D(nd,uv+o); float ds=s.a; bool ch=dot(s.rgb,s.rgb)<.01;
       if(ch && ds>0.) continue; if(ch) ds=1e4; e+=.5*smoothstep(.012,.035,(ds-d)/d); if(!ch && abs(ds-d)/d<.05) e+=.34*smoothstep(.86,.6,dot(n,s.rgb*2.-1.)); }
     return min(e,1.)*(1.-smoothstep(45.,130.,d)*.75); }
-  void main(){ vec3 c=texture2D(col,vUv).rgb; float e=edge(vUv); gl_FragColor=vec4(mix(c, c*.10+vec3(.006,.004,.006), e*.92),1.); }`);
+  // soft contact shadow: how much nearer both neighbours are than a flat surface would be (1/depth is linear on a plane)
+  float occ(vec2 uv){ vec4 c=texture2D(nd,uv); if(dot(c.rgb,c.rgb)<.01||c.a<=0.) return 0.; float i0=1./c.a, s=0., k=clamp(3.2/c.a,.35,2.6)*res.x/1080.;
+    for(int i=0;i<8;i++){ float a=float(i)*.785398+.3, r=(i<4?9.:22.)*k; if(i>=4) a+=.39; vec2 o=vec2(cos(a),sin(a))*r/res; float d1=texture2D(nd,uv+o).a, d2=texture2D(nd,uv-o).a; if(d1<=0.) d1=c.a; if(d2<=0.) d2=c.a; float q=1.; if(d1<c.a*.86||d2<c.a*.86) q=.25; s+=q*smoothstep(.004,.07,(.5*(1./d1+1./d2)-i0)*c.a); } return s/8.; }
+  void main(){ vec3 c=texture2D(col,vUv).rgb; float e=wInk>0.?edge(vUv)*wInk:0.; if(ao>0.) c*=1.-ao*min(1.,occ(vUv)*1.6)*vec3(.90,.94,.86); gl_FragColor=vec4(mix(c, c*.10+vec3(.006,.004,.006), e*.92),1.); }`);
 const dofP = pass({ src: { value: rtI.texture }, nd: { value: rtN.texture }, res, focus: { value: 5 }, amt: { value: 0 } }, `uniform sampler2D src, nd; uniform vec2 res; uniform float focus, amt; varying vec2 vUv;
   float coc(vec2 uv){ float d=texture2D(nd,uv).a; if(d<=0.) d=400.; float k=1.-focus/d; return k>0.? amt*max(k-.12,0.) : min(-k*amt*.9,amt*1.3); }
   void main(){ float c0=coc(vUv); if(amt<.3||c0<.7){ gl_FragColor=texture2D(src,vUv); return; } vec3 a=vec3(0.); float ws=0.;
@@ -94,6 +97,8 @@ const outP = pass({ src: { value: rtD.texture }, nd: { value: rtN.texture }, bl:
 
 export const setGrade = (g) => { const u = outP.u; for (const k of ['sat', 'con', 'vig', 'bloom', 'fade', 'gam']) if (g[k] !== undefined) u[k].value = g[k]; u.gain.value.set(...(g.gain || [1, 1, 1])); u.lift.value.set(...(g.lift || [0, 0, 0])); };
 export const setDof = (focus, amt) => { dofP.u.focus.value = focus; dofP.u.amt.value = amt * W / 1080; };
+/** post: ink/contact-shadow uniforms, and an optional extra pass between ink and lens blur (gets the picture, the normal/depth buffer, and a target to draw into) */
+export const post = { u: inkP.u, extra: null, pass, rtN }; const rtX = { t: null };
 let list = null; export const rescan = () => { list = null; };
 const collect = () => { list = []; scene.traverse((o) => { if (o.isMesh) list.push(o); }); };
 const draw = (s, t) => { renderer.setRenderTarget(t); renderer.render(s, fsCam); };
@@ -105,7 +110,7 @@ export const render = (f, prevVP, mb = 1) => {
   for (const o of list) { o.userData.m0 = o.material; o.userData.v0 = o.visible; const k = o.userData.nd; if (k === 'skip') o.visible = false; else o.material = k === 'char' ? ndChar : ndWorld; }
   renderer.setRenderTarget(rtN); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, camera);
   for (const o of list) { o.material = o.userData.m0; o.visible = o.userData.v0; } renderer.shadowMap.autoUpdate = au; scene.fog = bg;
-  draw(inkP, rtI); draw(dofP, rtD); draw(brP, rtB1); for (let i = 0; i < 2; i++) { blP.u.src.value = rtB1.texture; blP.u.dir.value.set((1 + i * 1.6) / bw, 0); draw(blP, rtB2); blP.u.src.value = rtB2.texture; blP.u.dir.value.set(0, (1 + i * 1.6) / bh); draw(blP, rtB1); }
+  draw(inkP, rtI); if (post.extra) { rtX.t ||= rt(W, H); post.extra.u.src.value = rtI.texture; post.extra.u.nd.value = rtN.texture; post.before?.(); draw(post.extra, rtX.t); dofP.u.src.value = rtX.t.texture; } draw(dofP, rtD); draw(brP, rtB1); for (let i = 0; i < 2; i++) { blP.u.src.value = rtB1.texture; blP.u.dir.value.set((1 + i * 1.6) / bw, 0); draw(blP, rtB2); blP.u.src.value = rtB2.texture; blP.u.dir.value.set(0, (1 + i * 1.6) / bh); draw(blP, rtB1); }
   const u = outP.u; u.fr.value = f % 97; u.mb.value = prevVP ? mb : 0; if (prevVP) { u.prev.value.copy(prevVP); u.inv.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).invert(); u.cp.value.copy(camera.position); camera.getWorldDirection(u.fwd.value); }
   draw(outP, null);
 };

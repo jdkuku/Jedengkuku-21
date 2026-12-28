@@ -49,6 +49,11 @@ for i in range(4): s(bum + i * .09, f'g:splash-{i % 4 + 1}', -12, cut=.6, fade=.
 s(bum - .02, 'g:water_flow-2', -12, cut=2.0, fade=.4)
 for i in range(6): s(ul3 - .1 + i * .20, f'g:clock_tick-{i % 2 + 1}', -11, cut=.18, pan=(-.4, .4)[i % 2])
 s(hdi - .1, 'm:126', -15, cut=.9, fade=.3); s(ntk, 'g:crowd-1', -14, cut=1.0, fade=.3); s(ntk + .02, 'g:drum-1', -11, cut=.6, fade=.2); s(ntk + .10, 'g:jingles_STEEL02', -14, cut=1.0, fade=.35)
+# version 2: the new moves (Bong jumps the fence and back, the sign turns, bars slide off, pipes grow, leaves open)
+s(lin - .21, 'g:cloth2', -13, pan=.3); s(lin + .18, 'g:impactSoft_medium_001', -12, pan=-.1); s(pag + .06, 'g:cloth2', -13, pan=-.1); s(pag + .64, 'g:impactSoft_medium_002', -11, pan=.4)
+s(pum + .02, 'm:045', -16); s(w('hindi', 50) - .14, 'g:gate-1', -18, cut=.35, fade=.15)
+for i in range(3): s(60.02 + i * .09, f'g:pop-{i + 2}', -14, pan=(0, -.35, .35)[i])
+s(bum - .26, 'g:leaves-1', -14, cut=.7, fade=.2)
 # a soft air pass under each fast camera move (peak on the middle of the move)
 mv = [una + .07, ula + .05, hab + .17, lah - .16, 5.63, aga + .05, bon + .05, mul + .29, hoy + .01, say + .11, bki + .11, iba - .03, hin + .04, mas + .08, kay + .09, w('sa', 18.8) + .1, may + .09, mag + .05, w('mukhang') + .07, han + .09, w('ang', 27.6) + .05, fir + .1, sa2 + .07, dum + .05, mun + .14, ali + .06, dah + .07, dmi - .01, gal + .19, kap + .09, uma + .07, par + .1, kay2 + .07, tb2 + .08, tan + .1, tek + .04, lin + .03, nah + .06, ib2 + .12, hi5 + .06, 51.98, pag + .24, kul + .1, pun + .08, dr2 + .1, hab2 + .09, lns + .08, kmn + .1, kya + .07, bum + .11, hdi + .11, 63.48]
 for i, t in enumerate(mv): s(t, ('m:001', 'm:008', 'm:002', 'm:005', 'm:009', 'm:003')[i % 6], -15 if i % 3 else -13, al='pk', pan=(-.35, .35)[i % 2])
