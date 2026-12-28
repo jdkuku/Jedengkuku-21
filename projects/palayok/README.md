@@ -54,4 +54,6 @@ python3 tools/glitch.py                              # frames: missing, frozen, 
 python3 tools/cuts.py frames 0 10284 cuts.txt        # a cut that lands one frame early or late; cuts.txt = the CUTS line the page logs
 ```
 
+Thumbnail: `web/thumb.js` poses the still and `headline.py` holds the lettering. With `PROJ=../palayok:../tubo`, run in `../bote`: `node render.mjs <dir> 0 1920 1 "&ar=1.7777778&mode=thumb"`, then `PROJ=../palayok python3 thumb.py <dir>/f0000.jpg <out.jpg>`.
+
 Not in the repo: the voiceover, `web/timing.json`, sounds and renders. Music: FreeCol soundtrack by Alexander Zhelanov, CC BY 4.0 (credit wherever the video is published); effects CC0.
