@@ -32,8 +32,8 @@ with ThreadPoolExecutor(8) as ex:
         m = min(len(a), N - i)
         if m > 0: fx[i:i + m] += a[:m]
 mu = np.zeros((N, 2))
-for t0, t1, f, s0, g, fi, fo in M:
-    a = load(glob.glob(f'{MUS}/**/{f}', recursive=True)[0])[int(s0 * SR):int((s0 + t1 - t0) * SR)]; r = np.sqrt((a ** 2).mean()); a = a / r * VR * db(g); n = len(a); a[:int(fi * SR)] *= np.linspace(0, 1, int(fi * SR))[:, None]; a[-int(fo * SR):] *= np.linspace(1, 0, int(fo * SR))[:, None]; i = int(t0 * SR); m = min(n, N - i); mu[i:i + m] += a[:m]
+for t0, t1, f, s0, g, fi, fo in M:  # a bed can also be a recorded sound such as rain ('g:' or 'm:' name)
+    a = load(find(f) if f[1:2] == ':' else glob.glob(f'{MUS}/**/{f}', recursive=True)[0])[int(s0 * SR):int((s0 + t1 - t0) * SR)]; r = np.sqrt((a ** 2).mean()); a = a / r * VR * db(g); n = len(a); a[:int(fi * SR)] *= np.linspace(0, 1, int(fi * SR))[:, None]; a[-int(fo * SR):] *= np.linspace(1, 0, int(fo * SR))[:, None]; i = int(t0 * SR); m = min(n, N - i); mu[i:i + m] += a[:m]
 # music dips 3 dB under speech and lifts 3 dB in the gaps
 g = np.convolve(np.repeat(act.astype(float), 960), np.ones(9600) / 9600, 'same'); g = np.pad(g, (0, N - len(g)), 'edge'); mu *= db(3 - 4.5 * g)[:, None]
 def lim(x, c): a = np.abs(x); return np.where(a <= c * .7, x, np.sign(x) * (c * .7 + c * .3 * np.tanh((a - c * .7) / (c * .3))))

@@ -1,0 +1,18 @@
+# Tubo: "First-Flush Rain Diverter" Short
+
+Mang Nestor lets the first minutes of rain run off through the lower pipe while the whole kanto collects it. Bong laughs from over the fence. Same engine and look as `../bote` and `../lamp`; this folder holds only what is new: cast, rainy set, water, props, story, sound cues.
+
+- `web/cast2.js` cast: Mang Nestor, Bong, Aling Tess, Kiko, Lola Puring
+- `web/rain.js` falling rain, splashes, puddles, running water (all driven by film time)
+- `web/kanto.js` the two homes, fence, gutters, pipe rig, drums, street, frog, ducks
+- `web/things.js` gabi leaf, five-minute timer, upside-down payong, signs
+- `web/story.js` camera and acting, cued to the measured start of each spoken word
+- `cues.py` sound cues and music (recorded sounds only)
+
+`web/timing.json` (word times and mouth loudness) is made from the voice file and is not in git.
+
+Stills: `S=<work dir> PROJ=<this folder> ../bote/stills.sh NAME 0,60,120`
+All frames: `./render_all.sh <frames dir> 0-563`
+Sound and finish: `../bote/mix.py`, `../bote/finish.sh`
+
+Music: "Rainy Day" from FreeCol by Alexander Zhelanov and Stian Grenborgen, CC BY 4.0. Sound effects: CC0 libraries.
