@@ -16,5 +16,6 @@ Mang Nestor lets the first minutes of rain run off through the lower pipe while 
 Stills: `S=<work dir> PROJ=<this folder> ../bote/stills.sh NAME 0,60,120`
 All frames: `./render_all.sh <frames dir> 0-1919`
 Sound and finish: `../bote/mix.py`, `../bote/finish.sh`
+Thumbnail: `web/thumb.js` poses the still and `headline.py` holds the lettering. With `PROJ` set, run in `../bote`: `node render.mjs <dir> 0 1080 1 "&mode=thumb"`, then `python3 thumb.py <dir>/f0000.jpg <out.jpg>`.
 
 Music: "Rainy Day" from FreeCol by Alexander Zhelanov and Stian Grenborgen, CC BY 4.0. Sound effects: CC0 libraries.
