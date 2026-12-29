@@ -9,12 +9,14 @@
 | 6.6-10.4 | Toto pops up over the wall and laughs; both fences side by side |
 | 10.4-15.7 | "Hoy, Mang Ramon!"; a little curtained window pops up round the hole |
 | 15.7-20.4 | "Hintayin mo lang"; Toto's fence says SOLID! and starts to rattle |
-| 20.6-29.1 | Gaps and holes in every panel, it looks broken; the wind hits |
-| 29.6-46.2 | Wind pressure relief: the solid fence is a ship's sail, shakes and falls; through the gaps the wind just flows |
-| 46.6-53.5 | "Bakit nakatayo pa rin 'yan?" / "Pinadaan ko lang" |
-| 54.1-66.05 | Next day: Toto's fence in the mud, Mang Ramon's straight; before the next typhoon the whole kanto drills, looping into the first line |
-
-Built so far: 0-20.35 s (the opening). The rows from 20.6 s on are still the plan.
+| 20.4-26.6 | Chalk line, slots, then holes in every panel; the BAGO! tag flips to SIRA? |
+| 26.6-29.5 | The typhoon runs over the field; both neighbours in the wind |
+| 29.5-32.4 | WIND / PRESSURE / RELIEF boards land on their words |
+| 32.4-40.7 | The solid fence takes the whole wind (WIND LOAD meter), becomes the sail of a ship, shakes and falls on Toto, who pops up through the O of SOLID! |
+| 40.7-46.5 | Through the holes the wind just flows; the meter drops to green |
+| 46.5-54.0 | "Bakit nakatayo pa rin 'yan?" (Toto turns violet, then white again) / "Pinadaan ko lang" |
+| 54.0-61.4 | Next morning: Toto's fence in the mud with an egret on it, Mang Ramon's straight, coffee |
+| 61.4-66.4 | New storm wall, the whole kanto drills; the last second is the first picture again, so picture and music loop |
 
 ## Code
 
@@ -24,6 +26,8 @@ Engine and characters from `../bote/web`, helpers from `../tubo/web` and `../pal
 |---|---|
 | `web/story.js` | picks the scene for a moment, camera keys with cuts, the frame loop |
 | `web/open.js` | 0-20.35 s: acting, props, light, every gesture on its spoken word |
+| `web/rest.js` | 20.35-66.35 s, same rules; the last 0.9 s calls `open.js` again with shifted time |
+| `web/gust.js` | rain, mud and foam spray, wind arrows, the WIND LOAD meter, sea and ship, ruler, chalk, mug, egret |
 | `web/stage.js` | hide everything, pose people, signs, sparks, leaves, birds |
 | `web/land.js` | the two yards, rice field, palms, trees, houses, wall |
 | `web/fence.js`, `sheetm.js` | corrugated fences with real cut-outs (picture, shadow and depth), wind bulge, falling, the drill |
