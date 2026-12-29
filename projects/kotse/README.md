@@ -35,6 +35,7 @@
 
 ```
 cd remotion && ./render-shots.sh Kotse <work dir> ../cuts.txt 10203    # draws the film in parts that begin and end on a cut
+remotion/redo-frames.sh Kotse <parts> <new parts> <frames.txt>   # draw only the listed frames again and put them into the finished parts
 PROJ=$PWD/.. python3 ../../bote/mix.py <voice.wav> <sounds> <music> mix.wav 340.11
 ../finish.sh <work dir> mix.wav <out.mp4> 340.1                        # joins the parts, captions, sound at -14 LUFS
 ```
