@@ -24,3 +24,9 @@
 - Hair standing on end can come seconds before a strike, but most strikes give no warning, so the script says not to wait for it.
 - Michael Faraday's foil-lined room, 1836: an electroscope inside showed no charge.
 - Do not show a character being struck.
+
+## How it is made
+
+- `web/` three.js world: `actor.js` (hands with fingers, planted feet, bending spine, eyes that lead the head), `cast3.js` (Mang Nestor with his hat and glasses), `things.js` (towel, basket, lightning), `car.js`, `bukid.js` (fields, tree, road), `light.js`.
+- `remotion/` puts the film together and renders it. See its README.
+- `test/` the acting test: 18.5 s, one unbroken shot.

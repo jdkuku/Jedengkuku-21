@@ -1,0 +1,5 @@
+// look tests: ?v=n picks a view of the car and the field
+import { THREE, scene, camera, render, setDof, Q } from './gfx.js'; import * as SK from './sky.js'; import * as Li from './light.js'; import './bukid.js'; import { makeCar } from './car.js';
+const C = makeCar(); C.g.rotation.y = Math.PI; export const TOTAL = 20;
+const VW = [[[-3.6, 1.3, 4.2], [0, .8, 0], 36], [[-5.2, 1.1, 1.0], [0, .75, 0], 32], [[1.6, 1.2, 4.6], [0, .85, 0], 34], [[4.6, 1.5, 3.2], [0, .8, 0], 34], [[-3.2, 4.6, 8.6], [-4.4, 1.2, -1], 40], [[2, 1.7, 9], [-5, 2.2, -4], 46], [[0, 14, 22], [0, 0, 0], 40], [[-1.6, 1.3, 2.4], [.4, 1.0, 0], 40]];
+export const frame = (f) => { const [p, l, v] = VW[f % VW.length]; C.reset(); if (f === 7 || f === 2) { C.doors.LF.set(1.1); } camera.position.set(...p); camera.lookAt(...l); camera.fov = v; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); Li.set(f, 'day', 'storm', f >= 4 && f < 6 ? .35 : 0, { at: [-1, 0, 0], R: 7, wall: .6, wind: .2 }); SK.dome.position.copy(camera.position); setDof(5, 0); render(f, null); };

@@ -6,13 +6,14 @@ Levels are dB relative to the voice's own speech level. Nothing here is synthesi
 import sys, glob, json, subprocess, os, re, numpy as np
 from concurrent.futures import ThreadPoolExecutor
 VO, SFX, MUS, OUT = sys.argv[1:5]; D = float(sys.argv[5]) if len(sys.argv) > 5 else 109.0; SR = 48000; N = int(D * SR); HERE = os.path.dirname(os.path.abspath(__file__))
-W = json.load(open((os.environ.get('PROJ') or HERE) + '/web/timing.json'))['words']; nz = lambda s: re.sub(r"[^a-z']", '', s.lower())
+W = [] if os.environ.get('NOVO') else json.load(open((os.environ.get('PROJ') or HERE) + '/web/timing.json'))['words']; nz = lambda s: re.sub(r"[^a-z']", '', s.lower())
 def w(x, frm=0): return next(k['s'] for k in W if nz(k['w']) == nz(x) and k['s'] >= frm - .01)
 def load(p, ch=2, af='anull'): return np.frombuffer(subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', p, '-af', af, '-ac', str(ch), '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, ch).astype(np.float64)
 db = lambda x: 10 ** (x / 20)
 def loud(a, win=.05):  # loudest short window
     m = (a ** 2).mean(1); k = int(win * SR); c = np.cumsum(np.concatenate([[0], m])); return np.sqrt(((c[k:] - c[:-k]) / k).max()) if len(m) > k else np.sqrt(m.mean())
-vo = load(VO)[:N]; vo = np.pad(vo, ((0, N - len(vo)), (0, 0))); fr = np.sqrt((vo[:N // 960 * 960].reshape(-1, 960, 2) ** 2).mean((1, 2))); act = fr > fr.max() * .08; VR = np.sqrt((fr[act] ** 2).mean())
+vo = np.zeros((N, 2)) if os.environ.get('NOVO') else load(VO)[:N]; vo = np.pad(vo, ((0, N - len(vo)), (0, 0))); fr = np.sqrt((vo[:N // 960 * 960].reshape(-1, 960, 2) ** 2).mean((1, 2))); act = fr > fr.max() * .08; VR = np.sqrt((fr[act] ** 2).mean()) if act.any() else .1
+if os.environ.get('NOVO'): vo = np.zeros((N, 2)); act = act & False; VR = .10  # a film without a voice (first argument is not used)
 C = []  # (time, sound, level dB, {options}); align: 'on' attack on the event, 'pk' loudest moment on the event
 def s(t, n, g=-11, al='on', sp=1.0, cut=None, pan=0.0, fade=.05): C.append((t, n, g, al, sp, cut, pan, fade))
 PROJ = os.environ.get('PROJ') or HERE; exec(compile(open(PROJ + '/cues.py').read(), 'cues.py', 'exec'))  # the film's own cue list and music
@@ -37,7 +38,7 @@ for t0, t1, f, s0, g, fi, fo in M:  # a bed can also be a recorded sound such as
 # music dips 3 dB under speech and lifts 3 dB in the gaps
 g = np.convolve(np.repeat(act.astype(float), 960), np.ones(9600) / 9600, 'same'); g = np.pad(g, (0, N - len(g)), 'edge'); mu *= db(3 - 4.5 * g)[:, None]
 def lim(x, c): a = np.abs(x); return np.where(a <= c * .7, x, np.sign(x) * (c * .7 + c * .3 * np.tanh((a - c * .7) / (c * .3))))
-pk = np.abs(vo).max(); mix = vo + lim(fx, pk * .95) + mu; mix = lim(mix, pk * 1.12); mix[-1440:] *= np.linspace(1, 0, 1440)[:, None]; mix *= .85 / np.abs(mix).max()
+pk = np.abs(vo).max() or .75; mix = vo + lim(fx, pk * .95) + mu; mix = lim(mix, pk * 1.12); mix[-1440:] *= np.linspace(1, 0, 1440)[:, None]; mix *= .85 / np.abs(mix).max()
 p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_s24le', OUT], stdin=subprocess.PIPE); p.communicate(mix.astype(np.float32).tobytes())
 f2 = lambda x, m: 20 * np.log10(np.sqrt((x[m] ** 2).mean()) / VR + 1e-9); q = np.repeat(act, 960); q = np.pad(q, (0, N - len(q)))
 print(f'{len(C)} effects = {len(C) / D * 10:.1f} per 10 s; under speech: effects {f2(fx, q):.1f} dB, music {f2(mu, q):.1f} dB; in the gaps: music {f2(mu, ~q):.1f} dB')

@@ -1,7 +1,7 @@
 // Renderer, materials and post. Look: soft toon shading + painterly noise, thick inverted-hull ink on characters,
 // thin screen-space ink on the world, camera motion blur, bloom, cool-shadow grade.
 import * as THREE from './lib/three.module.js';
-export const Q = new URLSearchParams(location.search);
+export const Q = new URLSearchParams(window.WORLD_QUERY ?? location.search); // a host page (Remotion) can set WORLD_QUERY
 export const AR = +(Q.get('ar') || 9 / 16), W = +(Q.get('w') || 1080), H = Math.round(W / AR), MN = Math.min(W, H); // ar = width / height (portrait by default)
 export const canvas = document.getElementById('c');
 export const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
