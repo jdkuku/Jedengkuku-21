@@ -37,7 +37,7 @@
 cd remotion && ./render-shots.sh Kotse <work dir> ../cuts.txt 10203    # draws the film in parts that begin and end on a cut
 ./redo-frames.sh Kotse <parts> <new parts> <frames.txt>   # draw only the listed frames again and put them into the finished parts
 PROJ=$PWD/.. python3 ../../bote/mix.py <voice.wav> <sounds> <music> mix.wav 340.11
-../finish.sh <work dir> mix.wav <out.mp4> 340.1                        # joins the parts, captions, sound at -14 LUFS
+CRF=25 PRE=slow ../finish.sh <work dir> mix.wav <out.mp4> 340.1       # joins the parts, captions, sound at -14 LUFS; CRF 22 gives 530 MB, 25 fits under 500 MB
 ```
 
 Not in the repo: the voiceover, `web/timing.json`, sounds and renders. Music: FreeCol soundtrack by Alexander Zhelanov, CC BY 4.0 (credit wherever the video is published); effects CC0.
