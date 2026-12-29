@@ -114,7 +114,7 @@ export const render = (f, prevVP, mb = 1) => {
   if (!list) collect(); hullU.th.value = Math.tan(camera.fov * Math.PI / 360);
   renderer.setRenderTarget(rtC); renderer.setClearColor(0x88bbee, 1); renderer.clear(); renderer.render(scene, camera);
   const au = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false; const bg = scene.fog; scene.fog = null;
-  for (const o of list) { o.userData.m0 = o.material; o.userData.v0 = o.visible; const k = o.userData.nd; if (k === 'skip') o.visible = false; else o.material = k === 'char' ? ndChar : ndWorld; }
+  for (const o of list) { o.userData.m0 = o.material; o.userData.v0 = o.visible; const k = o.userData.nd; if (k === 'skip') o.visible = false; else o.material = k === 'char' ? ndChar : o.userData.ndm || ndWorld; }
   renderer.setRenderTarget(rtN); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, camera);
   for (const o of list) { o.material = o.userData.m0; o.visible = o.userData.v0; } renderer.shadowMap.autoUpdate = au; scene.fog = bg;
   draw(inkP, rtI); if (post.extra) { rtX.t ||= rt(W, H); post.extra.u.src.value = rtI.texture; post.extra.u.nd.value = rtN.texture; post.before?.(); draw(post.extra, rtX.t); dofP.u.src.value = rtX.t.texture; } draw(dofP, rtD); draw(brP, rtB1); for (let i = 0; i < 2; i++) { blP.u.src.value = rtB1.texture; blP.u.dir.value.set((1 + i * 1.6) / bw, 0); draw(blP, rtB2); blP.u.src.value = rtB2.texture; blP.u.dir.value.set(0, (1 + i * 1.6) / bh); draw(blP, rtB1); }
