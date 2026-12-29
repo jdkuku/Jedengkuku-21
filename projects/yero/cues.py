@@ -5,7 +5,7 @@ hoy, bak, sin, yr2, bin, bmo, hin, mat, kay, sol = w('hoy'), w('bakit'), w('sini
 s(.0, 'g:drill-1', -9, cut=1.22, fade=.06, pan=-.2); s(.02, 'g:electric-1', -17, cut=1.2, fade=.1, pan=-.2); s(1.22, 'g:impactMetal_medium_001', -8, pan=-.2); s(1.24, 'm:050', -14); s(1.86, 'g:impactMetal_light_001', -11, pan=-.1); s(2.02, 'g:impactMetal_light_003', -15, pan=-.1)
 s(bag + .06, 'g:cloth2', -14); s(yer, 'm:143', -12); s(yer + .15, 'm:144', -15)
 # --- through the hole to the storm
-s(4.42, 'm:005', -11, al='pk'); s(4.42, 'g:drum-1', -15, cut=.5, fade=.2); s(4.62, 'g:wind-1', -14, cut=2.0, fade=.5); s(5.24, 'g:thunder-1', -12, cut=2.0, fade=.7); s(4.95, 'g:leaves-1', -16, cut=.8, fade=.2)
+s(4.42, 'm:005', -11, al='pk'); s(4.42, 'g:drum-1', -15, cut=.5, fade=.2); s(4.62, 'g:wind-1', -14, cut=2.0, fade=.5); s(5.24, 'g:thunder-1', -12, cut=2.0, fade=.7); s(4.95, 'g:leaves-1', -16, cut=.8, fade=.2); s(5.55, 'g:wing_flap-1', -14, cut=.6, fade=.2, pan=-.2); s(6.05, 'g:wing_flap-2', -15, cut=.5, fade=.2, pan=.3); s(5.7, 'g:bird-3', -20, cut=.8, fade=.3)
 # --- Toto
 s(6.82, 'm:045', -11, pan=.2); s(tin - .02, 'g:laugh-2', -13, cut=1.7, fade=.4, pan=.2); s(tin, 'm:088', -14)
 for i in range(4): s(tin + .10 + i * .42, f'g:impactSoft_medium_00{i}', -10, pan=.15)

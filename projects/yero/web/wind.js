@@ -2,7 +2,7 @@
 import { THREE } from './gfx.js'; import { noiseT } from './pbr.js';
 export const W = { t: { value: 0 }, w: { value: .12 }, p: { value: 0 }, nT: { value: noiseT } };
 /** bend in world space: amp = metres of push per (height / h)^2 at full storm, fl = flutter of single leaves */
-export const windM = (m, o = {}) => { const { h = 1, amp = .5, fl = .02, inst = true, y0 = 0, sheen = 0, key = '' } = o, prev = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { prev && prev.call(m, s, r); Object.assign(s.uniforms, { wT: W.t, wW: W.w, wP: W.p, wN: W.nT }); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float wT, wW, wP; uniform sampler2D wN;').replace('#include <project_vertex>', `vec4 mvPosition=vec4(transformed,1.);
+export const windM = (m, o = {}) => { const { h = 1, amp = .5, fl = .02, inst = true, y0 = 0, sheen = 0, key = '' } = o, prev = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { prev && prev.call(m, s, r); Object.assign(s.uniforms, { wT: W.t, wW: W.w, wP: W.p, wN: W.nT }); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', '#include <opaque_fragment>\n gl_FragColor.rgb=clamp(gl_FragColor.rgb,0.,1.5); /* a hair-thin blade seen edge-on can read its colour far outside the triangle: one blinding pixel, and the glow spreads it */'); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float wT, wW, wP; uniform sampler2D wN;').replace('#include <project_vertex>', `vec4 mvPosition=vec4(transformed,1.);
   #ifdef USE_INSTANCING
    mvPosition=instanceMatrix*mvPosition;
   #endif

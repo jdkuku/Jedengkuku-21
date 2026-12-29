@@ -80,7 +80,7 @@ const inkP = pass({ col: { value: rtC.texture }, nd: { value: rtN.texture }, res
   // soft contact shadow: how much nearer both neighbours are than a flat surface would be (1/depth is linear on a plane)
   float occ(vec2 uv){ vec4 c=texture2D(nd,uv); if(dot(c.rgb,c.rgb)<.01||c.a<=0.) return 0.; float i0=1./c.a, s=0., k=clamp(3.2/c.a,.35,2.6)*min(res.x,res.y)/1080.;
     for(int i=0;i<8;i++){ float a=float(i)*.785398+.3, r=(i<4?9.:22.)*k; if(i>=4) a+=.39; vec2 o=vec2(cos(a),sin(a))*r/res; float d1=texture2D(nd,uv+o).a, d2=texture2D(nd,uv-o).a; if(d1<=0.) d1=c.a; if(d2<=0.) d2=c.a; float q=1.; if(d1<c.a*.86||d2<c.a*.86) q=.25; s+=q*smoothstep(.004,.07,(.5*(1./d1+1./d2)-i0)*c.a); } return s/8.; }
-  void main(){ vec3 c=texture2D(col,vUv).rgb; float e=wInk>0.?edge(vUv)*wInk:0.; if(ao>0.) c*=1.-ao*min(1.,occ(vUv)*1.6)*vec3(.90,.94,.86); gl_FragColor=vec4(mix(c, c*.10+vec3(.006,.004,.006), e*.92),1.); }`);
+  void main(){ vec3 c=clamp(texture2D(col,vUv).rgb,0.,4.); /* one stray blinding pixel would become a coloured cloud in the glow */ float e=wInk>0.?edge(vUv)*wInk:0.; if(ao>0.) c*=1.-ao*min(1.,occ(vUv)*1.6)*vec3(.90,.94,.86); gl_FragColor=vec4(mix(c, c*.10+vec3(.006,.004,.006), e*.92),1.); }`);
 const dofP = pass({ src: { value: rtI.texture }, nd: { value: rtN.texture }, res, focus: { value: 5 }, amt: { value: 0 } }, `uniform sampler2D src, nd; uniform vec2 res; uniform float focus, amt; varying vec2 vUv;
   float coc(vec2 uv){ float d=texture2D(nd,uv).a; if(d<=0.) d=400.; float k=1.-focus/d; return k>0.? amt*max(k-.12,0.) : min(-k*amt*.9,amt*1.3); }
   void main(){ float c0=coc(vUv); if(amt<.3||c0<.7){ gl_FragColor=texture2D(src,vUv); return; } vec3 a=vec3(0.); float ws=0.;
