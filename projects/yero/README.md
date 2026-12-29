@@ -44,3 +44,5 @@ PROJ=. ../bote/finish.sh frames mix.wav yero.mp4 66.35           # captions + so
 Cast sheet: `node render.mjs <dir> 0-7 1080 1 "&mode=sheet"` in `../bote` with `PROJ=../yero:../palayok:../tubo`, then `cast_sheet.py`.
 
 Not in the repo: the voiceover, `web/timing.json`, sounds and renders. Music: FreeCol soundtrack by Alexander Zhelanov, CC BY 4.0 (credit wherever the video is published); effects CC0.
+
+Thumbnail: `web/thumb.js` poses the still (frame 0: Toto shocked, frame 2: violet with anger) and `headline.py` holds the lettering. With `PROJ=../yero:../palayok:../tubo`, run in `../bote`: `node render.mjs <dir> 0,2 1080 1 "&mode=thumb"`, then `PROJ=../yero python3 thumb.py <dir>/f0000.jpg <out.jpg>`.
