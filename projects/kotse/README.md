@@ -42,4 +42,4 @@ CRF=25 PRE=slow ../finish.sh <work dir> mix.wav <out.mp4> 340.1       # joins th
 
 Not in the repo: the voiceover, `web/timing.json`, sounds and renders. Music: FreeCol soundtrack by Alexander Zhelanov, CC BY 4.0 (credit wherever the video is published); effects CC0.
 
-Thumbnail: `web/thumb.js` poses the still and `headline.py` holds the lettering. With `PROJ=../kotse:../yero:../palayok:../tubo`, run in `../bote`: `node render.mjs <dir> 0 1920 1 "&ar=1.7777778&mode=thumb"`, then `PROJ=../kotse python3 thumb.py <dir>/f0000.jpg <out.jpg>`.
+Thumbnails: `web/thumb.js` poses the stills (frame 0 "BAKAL 'YAN!", 1 + 2 the halves of "SINO ANG LIGTAS?", 3 "BUHAY PA TAYO?!", 4 "TAKBO NA!") and `headline.py` holds the lettering. With `PROJ=../kotse:../yero:../palayok:../tubo`, run in `../bote`: `node render.mjs <dir> 0-4 1920 1 "&ar=1.7777778&mode=thumb"`, then `THUMB=bakal|ligtas|buhay|takbo PROJ=../kotse python3 thumb.py <dir>/f000N.jpg <out.jpg>` with N = 0, 1, 3, 4.
