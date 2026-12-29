@@ -1,6 +1,6 @@
 # Long form: "Bakit sa Kotse Siya Tumakbo?"
 
-16:9, 1920x1080, 30 fps, about 5:45. Same cast and realistic look as `../palayok`. `script.txt` is the exact narration (about 805 words); the voice recording must match it word for word. Waiting for the voiceover.
+16:9, 1920x1080, 30 fps, 5:40 (10 203 frames). Same cast and realistic look as `../palayok`. `script.txt` is the exact narration (about 805 words); the voiceover was recorded from it and sets every cut and every movement (`web/timing.json`, not in Git: it is made from the recording).
 
 | # | Chapter | On screen | New to build |
 |---|---|---|---|
@@ -27,6 +27,16 @@
 
 ## How it is made
 
-- `web/` three.js world: `actor.js` (hands with fingers, planted feet, bending spine, eyes that lead the head), `cast3.js` (Mang Nestor with his hat and glasses), `things.js` (towel, basket, lightning), `car.js`, `bukid.js` (fields, tree, road), `light.js`.
+- `web/` the three.js world. `actor.js` (hands with fingers, planted feet, bending spine, eyes that lead the head), `cast3.js` (Mang Nestor with his hat and glasses), `cast4.js` (neighbours), `things.js` (towel, basket, lightning), `car.js`, `bukid.js` (fields, tree, road), `kites.js`, `kanto.js` and `bahayan.js` (the street, its houses, the shop), `bahay.js` (Bong's living room), `silid.js` (Faraday's foil room), `tao.js` (the crowd in the background), `light.js`.
+- `web/stage.js` is the toolkit of the story: `at('phrase')` gives the moment those words are spoken, `go()` moves one character, `tawa`, `hahandusay` and `upo` are the three ways to laugh (standing, falling over, sitting down). `web/k1.js` to `k9.js` are the nine chapters, `web/story.js` plays them.
+- `cues.py` the sound effects and music, mixed by `../bote/mix.py`; `cuts.txt` the first frame of every shot; `captions_long.py` the captions.
 - `remotion/` puts the film together and renders it. See its README.
 - `test/` the acting test: 18.5 s, one unbroken shot.
+
+```
+cd remotion && ./render-shots.sh Kotse <work dir> ../cuts.txt 10203    # draws the film in parts that begin and end on a cut
+PROJ=$PWD/.. python3 ../../bote/mix.py <voice.wav> <sounds> <music> mix.wav 340.11
+../finish.sh <work dir> mix.wav <out.mp4> 340.1                        # joins the parts, captions, sound at -14 LUFS
+```
+
+Not in the repo: the voiceover, `web/timing.json`, sounds and renders. Music: FreeCol soundtrack by Alexander Zhelanov, CC BY 4.0 (credit wherever the video is published); effects CC0.

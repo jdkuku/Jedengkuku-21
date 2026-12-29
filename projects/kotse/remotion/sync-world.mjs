@@ -15,7 +15,9 @@ let n = 0;
 for (const film of layers) {
   const web = path.join(projects, film, "web");
   for (const e of fs.readdirSync(web, { withFileTypes: true, recursive: true })) {
-    if (!e.isFile() || !/\.(js|ttf)$/.test(e.name)) continue;
+    // timing.json: when every word of the voice is spoken (only this film's)
+    if (e.name === "timing.json" && film !== "kotse") continue;
+    if (!e.isFile() || !/(\.(js|ttf)|^timing\.json)$/.test(e.name)) continue;
     const src = path.join(e.parentPath, e.name);
     const dst = path.join(out, path.relative(web, src));
     fs.mkdirSync(path.dirname(dst), { recursive: true });
