@@ -6,6 +6,7 @@ Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 Config.setJpegQuality(96);
 Config.setOverwriteOutput(true);
+Config.setColorSpace("bt709"); // the standard colours of HD video
 Config.setDefaultPremountInSeconds(2);
 Config.setDelayRenderTimeoutInMilliseconds(300000); // the world builds its textures and plants once per tab
 
