@@ -62,6 +62,7 @@ const ndVS = `varying vec3 vN; varying float vD; void main(){ vec4 p = vec4(posi
 #endif
  vN = normalize(normalMatrix*n); vec4 mv = modelViewMatrix*p; vD=-mv.z; gl_Position = projectionMatrix*mv; }`;
 const ndWorld = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: ndVS, fragmentShader: `varying vec3 vN; varying float vD; void main(){ vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; gl_FragColor=vec4(n*.5+.5,vD); }` });
+/** for open ground (object.userData.ndm): no ink, and contact shadows only from things that stand on it; marked by a half-length normal */ export const ndGround = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: ndVS, fragmentShader: `varying vec3 vN; varying float vD; void main(){ vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; gl_FragColor=vec4(n*.25+.5,vD); }` });
 const ndChar = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: ndVS, fragmentShader: `varying float vD; void main(){ gl_FragColor=vec4(0.,0.,0.,vD); }` });
 // ---------- targets ----------
 const HF = THREE.HalfFloatType;
@@ -73,13 +74,13 @@ const VS = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,
 const pass = (u, fsh) => { const s = new THREE.Scene(); const m = new THREE.Mesh(fsG, new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: fsh, depthTest: false, depthWrite: false })); m.frustumCulled = false; s.add(m); s.u = u; return s; };
 const res = { value: new THREE.Vector2(W, H) };
 const inkP = pass({ col: { value: rtC.texture }, nd: { value: rtN.texture }, res, px: { value: 1.35 * MN / 1080 }, wInk: { value: 1 }, ao: { value: 0 } }, `uniform sampler2D col, nd; uniform vec2 res; uniform float px, wInk, ao; varying vec2 vUv;
-  float edge(vec2 uv){ vec4 c=texture2D(nd,uv); if(dot(c.rgb,c.rgb)<.01) return 0.; float d=c.a; vec3 n=c.rgb*2.-1.; float e=0.; float rr=px*clamp(6./d,.75,1.9);
+  float edge(vec2 uv){ vec4 c=texture2D(nd,uv); if(dot(c.rgb,c.rgb)<.01) return 0.; float d=c.a; vec3 n=c.rgb*2.-1.; if(dot(n,n)<.5) return 0.; float e=0.; float rr=px*clamp(6./d,.75,1.9);
     for(int i=0;i<8;i++){ float a=float(i)*.785398; vec2 o=vec2(cos(a),sin(a))*rr/res; vec4 s=texture2D(nd,uv+o); float ds=s.a; bool ch=dot(s.rgb,s.rgb)<.01;
-      if(ch && ds>0.) continue; if(ch) ds=1e4; e+=.5*smoothstep(.012,.035,(ds-d)/d); if(!ch && abs(ds-d)/d<.05) e+=.34*smoothstep(.86,.6,dot(n,s.rgb*2.-1.)); }
+      if(ch && ds>0.) continue; if(ch) ds=1e4; e+=.5*smoothstep(.012,.035,(ds-d)/d); if(!ch && abs(ds-d)/d<.05) e+=.34*smoothstep(.86,.6,dot(n,normalize(s.rgb*2.-1.))); }
     return min(e,1.)*(1.-smoothstep(45.,130.,d)*.75); }
   // soft contact shadow: how much nearer both neighbours are than a flat surface would be (1/depth is linear on a plane)
-  float occ(vec2 uv){ vec4 c=texture2D(nd,uv); if(dot(c.rgb,c.rgb)<.01||c.a<=0.) return 0.; float i0=1./c.a, s=0., k=clamp(3.2/c.a,.35,2.6)*min(res.x,res.y)/1080.;
-    for(int i=0;i<8;i++){ float a=float(i)*.785398+.3, r=(i<4?9.:22.)*k; if(i>=4) a+=.39; vec2 o=vec2(cos(a),sin(a))*r/res; float d1=texture2D(nd,uv+o).a, d2=texture2D(nd,uv-o).a; if(d1<=0.) d1=c.a; if(d2<=0.) d2=c.a; float q=1.; if(d1<c.a*.86||d2<c.a*.86) q=.25; s+=q*smoothstep(.004,.07,(.5*(1./d1+1./d2)-i0)*c.a); } return s/8.; }
+  float occ(vec2 uv){ vec4 c=texture2D(nd,uv); if(dot(c.rgb,c.rgb)<.01||c.a<=0.) return 0.; vec3 gn=c.rgb*2.-1.; bool gr=dot(gn,gn)<.5; float i0=1./c.a, s=0., k=clamp(3.2/c.a,.35,2.6)*min(res.x,res.y)/1080.;
+    for(int i=0;i<8;i++){ float a=float(i)*.785398+.3, r=(i<4?9.:22.)*k; if(i>=4) a+=.39; vec2 o=vec2(cos(a),sin(a))*r/res; vec4 t1=texture2D(nd,uv+o), t2=texture2D(nd,uv-o); if(gr){ vec3 a1=t1.rgb*2.-1., a2=t2.rgb*2.-1.; if(dot(a1,a1)<.5&&dot(a2,a2)<.5) continue; } float d1=t1.a, d2=t2.a; if(d1<=0.) d1=c.a; if(d2<=0.) d2=c.a; float q=1.; if(d1<c.a*.86||d2<c.a*.86) q=.25; s+=q*smoothstep(.004,.07,(.5*(1./d1+1./d2)-i0)*c.a); } return s/8.; }
   void main(){ vec3 c=clamp(texture2D(col,vUv).rgb,0.,4.); /* one stray blinding pixel would become a coloured cloud in the glow */ float e=wInk>0.?edge(vUv)*wInk:0.; if(ao>0.) c*=1.-ao*min(1.,occ(vUv)*1.6)*vec3(.90,.94,.86); gl_FragColor=vec4(mix(c, c*.10+vec3(.006,.004,.006), e*.92),1.); }`);
 const dofP = pass({ src: { value: rtI.texture }, nd: { value: rtN.texture }, res, focus: { value: 5 }, amt: { value: 0 } }, `uniform sampler2D src, nd; uniform vec2 res; uniform float focus, amt; varying vec2 vUv;
   float coc(vec2 uv){ float d=texture2D(nd,uv).a; if(d<=0.) d=400.; float k=1.-focus/d; return k>0.? amt*max(k-.12,0.) : min(-k*amt*.9,amt*1.3); }
