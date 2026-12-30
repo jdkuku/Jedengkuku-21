@@ -1,0 +1,12 @@
+You are going to make an animated video with the film kit in this folder.
+
+1. Read SKILL.md completely, then docs/ENGINE.md, docs/STYLE.md and docs/LESSONS.md, and look at the pictures in examples/ and at films/template/web/k1.js.
+2. Run: python kit.py setup      (fix what says NO)
+3. Work through the steps of SKILL.md in order. Show me the cast and the first 10 seconds as a preview and wait for my OK before you build the rest.
+4. Look at every shot yourself (python kit.py stills ...) and fix what is wrong before you show it to me. Check the finished film for glitches.
+5. Talk to me in short, simple Taglish.
+
+Format: 9:16 Short   (write "16:9 long-form" here if you want that)
+Voiceover file: <path to the recording, or "wala pa">
+Exact script:
+<paste the script here>

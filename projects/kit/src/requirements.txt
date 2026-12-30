@@ -1,0 +1,4 @@
+numpy
+pillow
+# for the exact word timing (python tools/timing.py --get-model):
+# onnxruntime
