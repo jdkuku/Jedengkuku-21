@@ -1,0 +1,5 @@
+import './gfx.js'; import { Q, scene } from './gfx.js'; import * as MM from './mats.js'; import * as PB from './pbr.js';
+const M = await import({ sheet: './sheet.js', look: './look.js', story: './story.js', thumb: './thumb.js' }[Q.get('mode') || 'story']);
+// This wide world is mostly seen at flat angles, where sharp far-away textures (anisotropy 8) took 40 % of the drawing time in software: 2 looks the same in motion.
+{ const L = new Set(), add = (t) => { if (t && t.isTexture) L.add(t); }, look = (o) => { for (const k in o) add(o[k]); }; scene.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) { look(m); if (m.uniforms) for (const k in m.uniforms) add(m.uniforms[k].value); } }); for (const X of [MM, PB]) for (const k in X) { add(X[k]); if (X[k] && typeof X[k] === 'object') look(X[k]); } for (const t of L) if (t.anisotropy > 2) { t.anisotropy = 2; t.needsUpdate = true; } if (PB.noiseT) { PB.noiseT.anisotropy = 1; PB.noiseT.needsUpdate = true; } }
+window.renderFrame = (f) => { M.frame(f); return true; }; window.TOTAL = M.TOTAL; window.ready = true;
