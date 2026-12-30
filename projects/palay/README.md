@@ -1,6 +1,6 @@
 # Long form: "Sinunog ni Mang Tonio ang Sariling Palay"
 
-16:9, 1920x1080, 30 fps, about 5:15. Same style and cast as `../kotse` and `../kariton`. `script.txt` is the exact narration (750 words); the voiceover is still to be recorded from it and will set every cut.
+16:9, 1920x1080, 30 fps, 5:49 (10460 frames). Same style and cast as `../kotse` and `../kariton`. `script.txt` is the exact narration (750 words); the owner's voiceover sets every cut (word times in `web/timing.json`, not in the repository).
 
 | # | Chapter | On screen | New to build |
 |---|---|---|---|
@@ -14,6 +14,8 @@
 | 8 | Gumaya si Bong | Soap in his hair, one slipper, running from Mang Nestor's rattling car | car from `../kotse` |
 | 9 | Tatlong U | Uga, Urong, Ugong as real scenes; wait for the all-clear | none |
 | 10 | Wakas | Next year's fiesta on the hill; Bong grills fish next to the new harvest | none |
+
+Files in `web/`: `k1.js`…`k10.js` are the chapters (`film.json` lists them); `araw.js`, `light.js`, `sky.js`, `bukid.js`, `burol.js`, `baryo.js` are the place and its light; `tauhan.js`, `tauhan2.js` the cast and the village; `gamitan.js`, `detalye.js`, `paligo.js`, `senyas.js`, `handaan.js` the props; `dyorama.js` the cut-open model of the sea; `papel.js` the paper theatre. `cues.py` places the sounds and the music, `remotion/` renders, `finish.sh` joins.
 
 ## Movement and camera: like the Shorts (asked for by the owner)
 
