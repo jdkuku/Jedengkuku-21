@@ -17,6 +17,14 @@
 
 Files in `web/`: `k1.js`…`k10.js` are the chapters (`film.json` lists them); `araw.js`, `light.js`, `sky.js`, `bukid.js`, `burol.js`, `baryo.js` are the place and its light; `tauhan.js`, `tauhan2.js` the cast and the village; `gamitan.js`, `detalye.js`, `paligo.js`, `senyas.js`, `handaan.js` the props; `dyorama.js` the cut-open model of the sea; `papel.js` the paper theatre. `cues.py` places the sounds and the music, `remotion/` renders, `finish.sh` joins.
 
+## Thumbnails (YouTube, 1920 x 1080)
+
+`web/thumb.js` holds the scenes (open the page with `?mode=thumb`): frame 0 "BAKIT SINUNOG?!", frame 1 "LUMINGON KAYO!", frame 2 "LIBRENG ULAM?!", frame 3 the wave from the side, for checking. `web/daluyong.js` is the big curling wave, made only for these stills. Draw a frame at 3840 x 2160, then:
+
+    python thumb.py <still.jpg> <out.jpg> sunog|lingon|ulam
+
+`thumb.py` makes it 1920 x 1080 and adds the light, the embers, the colours and the headline. Look at the result 320 pixels wide too: that is how it is seen on a phone.
+
 ## Movement and camera: like the Shorts (asked for by the owner)
 
 The pattern is `../kariton`, not `../kotse`. Counted in the shot files: Kariton uses about 3 camera keys per shot, 14 camera shakes a minute and a camera that travels with the people (`track`); Kotse has 2.4 keys, 8 shakes a minute and no `track`. So here, for the whole five minutes:
