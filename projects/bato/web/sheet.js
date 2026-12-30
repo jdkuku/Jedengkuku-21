@@ -1,0 +1,9 @@
+// cast sheet pictures in the real yard: per person one full picture and three faces (cast_sheet.py puts them together)
+import { camera, render, setDof } from './gfx.js'; import { NONE, C, V, place, ST } from './stage.js'; import { mundo, saBalikat } from './k1.js'; import { tayo, maso, AN } from './arko.js'; import { AX, BX } from './lugar.js'; import { celso, dante, kapit } from './tauhan.js'; export const TOTAL = 8;
+const cam = (p, l, v) => { camera.position.set(...p); camera.up.set(0, 1, 0); camera.lookAt(...l); camera.fov = v; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); };
+const F = [['smirk', {}], ['bigsmile', { open: .8, hat: .75 }], ['kindat', { open: .6 }]], G = [['laugh', { open: .9 }], ['shock', {}], ['rage', { mad: 1 }]];
+export const frame = (f) => { NONE(); C.g.visible = false; const T = f < 4, i = f % 4, full = i === 0, t = 1.4 + f * .2, x = T ? AX : BX; mundo(t, { at: [x, 0, .6], R: 5 }); tayo();
+  if (full) cam([x + (T ? .25 : -.25), 1.12, 4.55], [x, .98, .6], 41); else cam([x, T ? 1.36 : 1.30, 4.0], [x, T ? 1.34 : 1.33, 1.0], 31);
+  if (T) { const [e, o] = full ? ['bigsmile', { open: .7 }] : F[i - 1]; celso(t, { at: [x, 1.0, .05], w: .12, E: [[0, e]], noblink: 1, look: [[0, 'cam']], ...o, props: full ? (r) => { const M = saBalikat(r, 1); maso.visible = true; place(maso, M); r.km = kapit(M, -.30); } : null, L: [[-1, 'hip']], R: [[-1, full ? 'km' : o.hat ? 'hat' : 'hip']] }); }
+  else { const [e, o] = full ? ['sly', {}] : G[i - 1]; dante(t, { at: [x, 1.0, -.05], w: .11, E: [[0, e]], noblink: 1, look: [[0, 'cam']], ...o, L: [[-1, full ? 'hip' : i === 1 ? 'belly' : 'rest']], R: [[-1, full ? 'chin' : i === 3 ? 'fist' : i === 1 ? 'belly' : 'cheek']] }); }
+  setDof(full ? 3.7 : 2.8, .5); render(f, null); }; void V; void ST; void AN;
