@@ -51,3 +51,5 @@ PROJ=. ../bote/finish.sh frames mix.wav kariton.mp4 64.2333         # captions +
 Cast sheet: `./render_all.sh dir 0-7 1080 "&mode=sheet"`, then `cast_sheet.py dir out.png`.
 
 Not in the repo: the voiceover, `web/timing.json`, sounds and renders. Music: "Wagon Wheels", FreeCol soundtrack by Alexander Zhelanov, CC BY 4.0 (credit wherever the video is published); effects CC0.
+
+Thumbnail: `web/thumb.js` poses the still (frame 0: Rico shocked, frame 3: violet with anger) and `headline.py` holds the lettering. With the `PROJ` list of `render_all.sh`, run in `../bote`: `node render.mjs <dir> 0,3 1080 1 "&mode=thumb"`, then `PROJ=../kariton python3 thumb.py <dir>/f0000.jpg <out.jpg>`.
