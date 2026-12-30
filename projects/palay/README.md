@@ -15,6 +15,17 @@
 | 9 | Tatlong U | Uga, Urong, Ugong as real scenes; wait for the all-clear | none |
 | 10 | Wakas | Next year's fiesta on the hill; Bong grills fish next to the new harvest | none |
 
+## Movement and camera: like the Shorts (asked for by the owner)
+
+The pattern is `../kariton`, not `../kotse`. Counted in the shot files: Kariton uses about 3 camera keys per shot, 14 camera shakes a minute and a camera that travels with the people (`track`); Kotse has 2.4 keys, 8 shakes a minute and no `track`. So here, for the whole five minutes:
+
+- The camera goes somewhere in every shot: travels beside a runner, circles, rises over the hill, dives to the sea floor. No shot is only a slow push in.
+- It moves with the action (starts on the gesture, arrives on the word) and shakes on every hit: earthquake, table, wave, slipper.
+- Everybody in the picture does something at every phrase: a hand key, a look or a new expression at least every 1.5 s; big readable poses, overshoot, feet planted with `trip` / `lakad`.
+- Props really held (`props` + hand state), small extras (hat lift, wiping sweat, scratching the head), some topple and some sit when laughing, violet with anger.
+- Rests: after "Lumingon kayo" and after "Ang tao, hindi" the camera slows down and the picture is calm, so that the wave and the hug are felt.
+- Use the kalsada stage of the kit (`stage.js`, `tauhan.js`, `lakad`, `track`) as the base; only the place is new.
+
 Never show anybody being caught by the water: the beach is empty when the wave comes.
 
 ## Facts used, and where they come from
