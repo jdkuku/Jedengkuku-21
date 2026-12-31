@@ -49,7 +49,7 @@ Source: the reference video of the client, 30 fps, 21.2 to 22.2 s, 52.95 to 53.5
 |---|---|---|---|
 | One cycle (two steps) | .37 to .40 s | .42 to .74 s, each person their own | .36 to .44 s |
 | One step | about .9 head | .75 to 1.2 heads (Lolo Amboy .5) | 1.1 to 1.7 heads (Lolo Amboy 1.0) |
-| Up and down | about .2 head | .10 to .21 head | .13 to .17 head |
+| Up and down | about .2 head | .10 to .21 head (Lolo Amboy .02) | .13 to .17 head |
 | Trunk forward | about 10 degrees | 2 to 13 degrees | 11 to 22 degrees |
 
 - Walk: heel first with the toes up, then flat and lowest while the front knee gives; highest when the feet pass, swing knee bent; the heel peels off and the foot rolls on its toes. Arms go against the legs, elbow soft and behind, forearm in front of the belly.
