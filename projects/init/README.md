@@ -31,3 +31,5 @@ Note: the contact-shadow (AO) pass in `../karton/web/gfx.js` reads depth at texe
 
 ## Thumbnails
 `web/thumb.js` (`&mode=thumb`, frames 0-3) holds the poster scenes; render them at 2160 px wide twice, once plain and once with `&wala=1` (no people). `thumb.py <with> <without> <out.jpg> <42|66|aso>` finds the outline of the people from the two, adds light, sparks and snow, and sets the headline behind the heads.
+
+Music: "Tailwind", FreeCol soundtrack by Alexander Zhelanov and Stian Grenborgen, CC BY 4.0 (credit wherever the video is published); effects CC0.
