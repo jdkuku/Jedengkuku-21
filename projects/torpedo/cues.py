@@ -97,7 +97,7 @@ X(ma, 'g:steam_whistle-1', -8, cut=1.5, fade=.6, sp=.95, pan=.3); X(ma + .10, 'g
 # --- row for your lives
 to = w('todo'); X(56.62, 'm:004', -12, al='pk'); strokes(56.7, 58.52, 2.0, 0, -10, -.15, .7); strokes(56.7, 58.52, 2.1, .7, -14, .3, .7); X(to - .02, 'g:splash-1', -8, cut=.7, fade=.3); chug(56.7, 58.55, -22, .16, .4, .3)
 # --- the rail bends, the button goes in, and there it goes
-X(58.53, 'm:002', -13, al='pk'); X(58.56, 'g:thrusterFire_004', -13, cut=.9, fade=.2, sp=.6); X(58.72, 'g:impactMetal_heavy_001', -10, cut=.3, fade=.12); X(58.86, 'g:creak1', -8, cut=.36, fade=.06, sp=.62); X(59.20, 'g:switch_001', -3, cut=.12, fade=.04); X(59.22, 'm:135', -14, cut=.16, fade=.05)
+X(58.53, 'm:002', -13, al='pk'); X(58.56, 'g:thrusterFire_004', -13, cut=.9, fade=.2, sp=.6); X(58.72, 'g:impactMetal_heavy_001', -10, cut=.3, fade=.12); X(58.86, 'g:creak1', -8, cut=.36, fade=.06, sp=.62); X(59.24, 'g:switch_001', -3, cut=.12, fade=.04); X(59.26, 'm:135', -14, cut=.16, fade=.05)
 X(59.43, 'm:034', -9, cut=.68, fade=.25); X(59.43, 'g:lowFrequency_explosion_001', -7, cut=.68, fade=.25); X(59.44, 'g:explosionCrunch_003', -12, cut=.6, fade=.3); X(59.52, 'g:laugh-1', -19, cut=.45, fade=.2, pan=-.3)
 # --- music: the crew's march; a quieter tune for the raid, silent when the bubble bursts and when the ground shakes; the march again for the escape. The hum of the boat, the sea, the night
 _a = [(0, 26.30, 'fearless-sailors.ogg', 17.5, -20, .03, .35), (26.20, 36.93, 'lost-city.ogg', 8, -20, .3, .03), (37.34, 39.16, 'lost-city.ogg', 19.1, -20, .05, .05), (44.10, 54.86, 'lost-city.ogg', 26, -20, .4, .05), (56.60, D, 'fearless-sailors.ogg', 17.5, -18, .04, .03),
