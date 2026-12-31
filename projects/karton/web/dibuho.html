@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><style>@font-face{font-family:Lilita;src:url(LilitaOne.ttf)}body{margin:0;background:#8fb7d8}</style><canvas id="c"></canvas><script type="module">
-import { Pen, BALAT } from './kt_guhit.js'; import { TAUHAN } from './kt_cast.js'; import { tao, KA, hakbang } from './kt_tao.js'; import { ulo } from './kt_mukha.js';
-await document.fonts.load('20px Lilita'); const c = document.getElementById('c'); window.G = { BALAT, Pen, TAUHAN, tao, KA, hakbang, ulo };
+import { Pen, BALAT } from './kt_guhit.js'; import { TAUHAN } from './kt_cast.js'; import { tao, KA, hakbang } from './kt_tao.js'; import { ulo } from './kt_mukha.js'; import * as D from './kt_dala.js'; import { takbo, lakad } from './kt_galaw.js';
+await document.fonts.load('20px Lilita'); const c = document.getElementById('c'); window.G = { BALAT, Pen, TAUHAN, tao, KA, hakbang, ulo, D, takbo, lakad };
 window.guhit = (w, h, s, fn) => { c.width = w; c.height = h; const x = c.getContext('2d'); x.fillStyle = '#9cc3dc'; x.fillRect(0, 0, w, h); x.fillStyle = '#c9a77c'; const f = (0, eval)('(' + fn + ')'); f(x, new Pen(x), window.G, s); return true; }; window.ready = true;
 </script>

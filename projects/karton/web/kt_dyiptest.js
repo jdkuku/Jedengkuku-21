@@ -1,0 +1,5 @@
+// the jeepney alone, turned round: for checking its parts
+import { camera, render, setDof } from './gfx.js'; import { NONE, C } from './stage.js'; import { araw, UMAGA, HAPON } from './kalye.js'; import { itago } from './kt_mesh.js'; import { dyip } from './kt_dyip.js'; const D = dyip(); export const TOTAL = 6;
+const cam = (p, l, v) => { camera.position.set(...p); camera.up.set(0, 1, 0); camera.lookAt(...l); camera.fov = v; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); };
+const SH = [[[2.5, .8, -1.6], [0, 1.15, -8], 46], [[-2.4, 1.6, -2.6], [0, 1.2, -8], 50], [[.9, 1.1, -3.6], [.1, 1.0, -7], 40], [[3.0, 1.2, -8.6], [.9, 1.0, -9], 52], [[1.6, .75, -4.7], [.75, .75, -6.6], 40], [[.5, 2.9, -3.2], [0, 1.9, -8], 50]];
+export const frame = (f) => { NONE(); C.g.visible = false; itago(); araw(1 + f * .3, f % 2 ? HAPON : UMAGA, { at: [0, 0, -8], R: 6, bahay: 0 }); D.userData.set(1 + f * .3, { x: 0, y: 0, z: -8, ry: -Math.PI / 2, lamps: 0 }); cam(...SH[f % 6]); setDof(6, .2); render(f, null); };
