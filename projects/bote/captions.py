@@ -36,11 +36,13 @@ Style: W,Lilita One,100,&H00FFFFFF,&H00FFFFFF,&H00100C0C,&H78000000,0,0,0,0,100,
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 '''
+yf=W+'/captions_y.json'; Y=json.load(open(yf)) if os.path.exists(yf) else []  # [[from s, to s, y], ...]: other heights where a face or the thing itself is in the way
 L=[]
 for k,g in enumerate(G):
     a=g[0]['s']; b=g[-1]['e']+.08; n=G[k+1][0]['s'] if k+1<len(G) else 1e9
     if n-b<.4: b=n
     if a>=lim: break
     t=' '.join(cl(x['w']) for x in g); t=t.upper() if g[0]['q'] else t
-    L.append(f"Dialogue: 0,{ts(a)},{ts(min(b,lim))},W,,0,0,0,,{{\\pos(540,1312)\\fscx86\\fscy86\\t(0,80,\\fscx100\\fscy100)}}{t}")
+    y=next((v for p,q,v in Y if p<=a+.01<q),1312)
+    L.append(f"Dialogue: 0,{ts(a)},{ts(min(b,lim))},W,,0,0,0,,{{\\pos(540,{y})\\fscx86\\fscy86\\t(0,80,\\fscx100\\fscy100)}}{t}")
 open(sys.argv[1],'w',encoding='utf8').write(H+'\n'.join(L)+'\n'); print(len(L),'captions; widest',max((len(' '.join(cl(x['w']) for x in g)),' '.join(cl(x['w']) for x in g)) for g in G)); print(' | '.join(l.split('}')[-1] for l in L[:40]))

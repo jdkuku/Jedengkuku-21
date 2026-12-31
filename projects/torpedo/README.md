@@ -51,7 +51,9 @@ Wala sa repo ang boses at ang `web/timing.json` (oras ng mga salita).
     bash render_all.sh <frames> 0-1802 1080 "&mode=story&ch=1,2,3,4"
     python3 ../karton/labo.py <frames> <malabo> 0-63,64-102,...        # motion blur, isang saklaw bawat kuha
     PROJ=. python3 ../bote/mix.py voice.mp3 sfx music mix.wav 60.11
-    PROJ=. LUT=grade.cube ../bote/finish.sh <malabo> mix.wav torpedo.mp4 60.11
+    PROJ=. PRE="eq=gamma=1.22:saturation=1.04:enable='between(t,26.35,59.4)'" LUT=grade.cube ../bote/finish.sh <malabo> mix.wav torpedo.mp4 60.11
+
+`captions_y.json`: taas ng caption sa mga kuhang may mukha o bagay sa karaniwang puwesto. Ang `PRE` ay nagpapaliwanag ng gabi para sa cellphone.
 
 Unang frame ng bawat kuha: 0 64 103 140 206 224 319 372 472 531 591 642 701 726 791 846 939 999 1048 1120 1213 1326 1446 1539 1597 1701 1758 1783 1797.
 
