@@ -124,7 +124,7 @@ DP + `uniform sampler2D src, bl; uniform mat4 iv, prev; uniform vec3 cp, gain, l
 export const setGrade = (g) => { const u = outP.u; for (const k of ['sat', 'con', 'vig', 'bloom', 'fade', 'gam', 'weave']) if (g[k] !== undefined) u[k].value = g[k]; u.gain.value.set(...(g.gain || [1, 1, 1])); u.lift.value.set(...(g.lift || [0, 0, 0])); };
 export const setDof = (focus, amt) => { dofP.u.focus.value = focus; dofP.u.amt.value = amt * 11 * MN / 1080; };
 /** post: uniforms, the light of the hour (mundo), and an optional extra pass between the world and the lens blur (gets the picture, the mask of the people, and a target to draw into) */
-export const post = { u: { wInk: inkP.u.wInk, ao: { value: 1 } }, mundo, extra: null, pass, rtN, tingin: null }; const rtX = { t: null };
+export const post = { u: { wInk: inkP.u.wInk, ao: { value: 1 } }, mundo, extra: null, pass, rtN, U, DP, tingin: null }; const rtX = { t: null };
 let list = null; export const rescan = () => { list = null; };
 const collect = () => { list = []; scene.traverse((o) => { if (o.isMesh || o.isPoints || o.isLine || o.isSprite) list.push(o); }); };
 const draw = (s, t) => { renderer.setRenderTarget(t); renderer.render(s, fsCam); };

@@ -1,0 +1,4 @@
+// the whole Short: picks the shot for a moment, lets it act and set its camera, renders. ?ch=1,2 loads only some parts
+import { render, setDof, camera, Q } from './gfx.js'; import { NONE, C, TM } from './stage.js'; import './kt_tunay.js'; import { itago } from './kt_mesh.js'; import { mainit, malamig, lay } from './gamit5.js'; import { bihis } from './b1.js';
+const L = []; for (const n of (Q.get('ch') || '1').split(',')) L.push(...(await import(`./b${n}.js`)).SHOTS); L.sort((a, b) => a[0] - b[0]); export const TOTAL = Math.round(TM.dur * 30); console.log('CUTS ' + L.map((s) => Math.ceil((s[0] - 5e-6) * 30)).join(','));
+export const frame = (f) => { const t = f / 30 + 5e-6; let i = L.length - 1; while (i > 0 && t < L[i][0]) i--; NONE(); C.g.visible = false; itago(); bihis(t); mainit.off(); malamig.off(); const o = L[i][1](t) || {}; setDof(typeof o.f === 'number' ? o.f : o.f ? lay(o.f) : 5, (o.b ?? .5)); render(f, null); }; void camera;
