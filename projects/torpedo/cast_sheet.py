@@ -10,7 +10,7 @@ def put(p, x, y, w, h, box):  # box: left, top, right as parts of the picture's 
 P = lambda k: f'{SRC}/f{k:04d}.jpg'
 tx(W / 2, 54, 'TORPEDO: CAST SHEET', 70, st=10)
 put(P(0), 14, 104, 1052, 384, (0, .375, 1))
-for i, (n, r, c, q) in enumerate([('KAPITAN', 'Gustong pabagsakin ang tren. Violet kapag galit', '#b9762a', [(P(k), .15) for k in (10, 11, 12)]), ('TINO', 'Bida: may supot ng walnut, kulang ng isang ngipin', '#2b6fb3', [(P(20), .16), (WAL, .56), (P(22), .16)])]):
+for i, (n, r, c, q) in enumerate([('KAPITAN', 'Gustong pabagsakin ang tren. Violet kapag galit', '#b9762a', [(P(k), .15) for k in (10, 11, 12)]), ('TINO', 'Bida: may supot ng walnut, kulang ng isang ngipin', '#2b6fb3', [(P(20), .16), (WAL, .44), (P(22), .16)])]):
     y = 498 + i * 330; d.rounded_rectangle((14, y, W - 14, y + 320), 28, fill=c, outline=INK, width=6); tx(38, y + 34, n, 48, 'lm', 6); tx(60 + d.textlength(n, font=f(48)), y + 38, r, 27, 'lm', 4)
     for j, (k, v) in enumerate(q): put(k, 30 + j * 343, y + 64, 334, 244, (0, v, 1))
 R = [('DODONG', 30), ('PEPITO', 31), ('TATA BERTING', 32), ('KIKO', 33), ('LOLO SIMON', 34), ('IPE', 35), ('PITO', 36), ('GUWARDIYA', 37)]
