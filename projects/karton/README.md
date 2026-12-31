@@ -37,7 +37,7 @@ The look follows general proportions measured from a reference channel (head abo
 - **Shadows.** Three 2048 maps follow the camera: to 6.5 m, 19 m and 70 m. Their edges are 30 mm soft for every metre between the thing and its shadow (`ARAW`). The maps move in whole texels, so edges do not crawl.
 - **The card that throws the shadow** stands in the plane of the drawing, so the shadow starts at the soles. It turns only when the sun would see it from the side.
 - **Soles.** The lowest 26 cm of a card is drawn 20 cm nearer to the camera, so uneven earth never cuts the boots.
-- **Light.** Sun from the front right, on the fronts of the houses; the sky fills with about a tenth of its strength in a cooler colour.
+- **Light.** Sun from the front right, on the fronts of the houses; the sky fills the shade in a cooler colour. On the finished picture shade is about .45 as bright as sunlit earth (the reference: .19 to .69), so dark legs stay readable in it.
 - **A new material** made with `std()` gets a scan when its colour is in the table at the end of `kt_tunay.js`. Import `./kt_tunay.js` in every new mode.
 - **Cost.** About 2 s a frame at 1080 x 1920 with four browsers (the older look: .8 s). Two thirds of that is the road.
 
