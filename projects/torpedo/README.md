@@ -58,3 +58,6 @@ Wala sa repo ang boses at ang `web/timing.json` (oras ng mga salita).
 Unang frame ng bawat kuha: 0 64 103 140 206 224 319 372 472 531 591 642 701 726 791 846 939 999 1048 1120 1213 1326 1446 1539 1597 1701 1758 1783 1797.
 
 Musika: "Fearless Sailors" at "Lost City", FreeCol soundtrack nina Alexander Zhelanov at Stian Grenborgen, CC BY 4.0 (ilagay ang pangalan nila saanman i-post); mga effects CC0.
+
+## Thumbnails
+`web/thumb.js` (`&mode=thumb`, frames 0-2) holds the poster scenes. Render them at 2160 px wide three times: plain, with `&wala=1` (no people) and with `&wala=2` (people without shadows, for a clean outline). `thumb.py <plain> <no people> <out.jpg> <walnut|pindot|tren> <no shadows>` adds light, sparks and the headline; it uses the lettering tools of `../init/thumb.py`.
