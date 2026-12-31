@@ -22,10 +22,24 @@ The look follows general proportions measured from a reference channel (head abo
 | `labo.py`, `grapiks.py`, `tapos.sh` | motion blur, titles and speed box, grade and join |
 | `web/kt_lakbay.js`, `lakbay/`, `yapak.mjs`, `lakad_sheet.fn.js` | `mode=lakbay`: the walk and run test, 507 frames, its cues, titles and list of footfalls; the sheet of the cycles |
 | `web/kt_mesh.js` | `Karton`: puts a person in the 3D world |
+| `web/gfx.js` | picture of this world (stands in front of the engine's own `gfx.js`): true depth, corner shadow, contact shadow, haze and light in the air, mirror water, film curve for the world only, lens blur, grade |
+| `web/kt_anino.js` | the sun's three shadow maps with edges that soften with distance |
+| `web/light.js` | the light of each hour (`day`, `storm`, `dawn`): sun, sky, haze, exposure. A shot may give its own `dir`, `usok`, `sinag`, `lw` to `araw()` |
+| `web/kt_tunay.js`, `web/tunay/`, `tunay.py` | 16 CC0 scans and the skins made of them; which part of the street gets which; woods on the hills; dry leaves. `salamin(mesh, k)` makes a flat mesh mirror the picture. Sources in `web/tunay/LISENSIYA.md` |
 | `web/kt_gamit.js` | the truck tyre and the hiding places |
 | `web/kt_sheet.js` | `mode=sheet`: frames 0-8, each person at work |
 | `web/kt_kilos.js` | `mode=story`: the acting test, 480 frames |
 | `ulo_sheet.fn.js` | the sheet of 16 heads |
+
+## The real world around the flat people
+
+- **Only the world is realistic.** The people are left out of the film curve, corner shadow, haze and mirror pass, so their colours stay as drawn. They still throw and block shadows.
+- **Shadows.** Three 2048 maps follow the camera: to 6.5 m, 19 m and 70 m. Their edges are 30 mm soft for every metre between the thing and its shadow (`ARAW`). The maps move in whole texels, so edges do not crawl.
+- **The card that throws the shadow** stands in the plane of the drawing, so the shadow starts at the soles. It turns only when the sun would see it from the side.
+- **Soles.** The lowest 26 cm of a card is drawn 20 cm nearer to the camera, so uneven earth never cuts the boots.
+- **Light.** Sun from the front right, on the fronts of the houses; the sky fills with about a tenth of its strength in a cooler colour.
+- **A new material** made with `std()` gets a scan when its colour is in the table at the end of `kt_tunay.js`. Import `./kt_tunay.js` in every new mode.
+- **Cost.** About 2 s a frame at 1080 x 1920 with four browsers (the older look: .8 s). Two thirds of that is the road.
 
 ## Make it again
 
@@ -35,6 +49,8 @@ The look follows general proportions measured from a reference channel (head abo
 NOVO=1 PROJ=$PWD python3 ../bote/mix.py x <sounds dir> <music dir> mix.wav 16
 ./render_all.sh <sheet dir> 0-8 1080 "&mode=sheet" && python3 cast_sheet.py <sheet dir> cast.png
 node dibuho.mjs heads.png 2160 2620 1 ulo_sheet.fn.js
+# the walk and run test
+./render_all.sh <frames> 0-506 1080 "&mode=lakbay" && python3 labo.py <frames> <blurred> 0-116,117-212,213-338,339-404,405-506
 # the world test
 ./render_all.sh <frames> 0-467 1080 "&mode=mundo" && python3 labo.py <frames> <blurred> 0-80,109-131,142-152,344-353,387-467
 python3 grapiks.py mundo/titles.json <titles> 468

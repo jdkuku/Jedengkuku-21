@@ -4,7 +4,7 @@ import sys
 import numpy as np
 N = 33
 # brightness before -> after (sRGB values), from the medians of the studied pictures
-X = [0, .06, .21, .40, .55, .75, .92, 1]; Y = [.018, .037, .116, .306, .466, .712, .918, .985]
+X = [0, .06, .21, .40, .55, .75, .92, 1]; Y = [.018, .037, .116, .322, .486, .712, .918, .985]
 b, g, r = np.meshgrid(*[np.linspace(0, 1, N)] * 3, indexing='ij'); C = np.stack([r, g, b], -1); W = np.array([.2126, .7152, .0722])
 L = C @ W; L2 = np.interp(L, X, Y); out = C * (L2 / np.maximum(L, 1e-4))[..., None]; out[L < 1e-4] = Y[0]
 # colours that would leave the range keep their hue
