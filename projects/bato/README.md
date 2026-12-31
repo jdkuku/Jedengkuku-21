@@ -48,3 +48,7 @@ PROJ=. ../bote/finish.sh frames mix.wav bato.mp4 68.68             # captions + 
 Cast sheet: `./render_all.sh dir 0-7 1080 "&mode=sheet&ch=1"`, then `cast_sheet.py dir out.png`.
 
 Not in the repo: the voiceover, `web/timing.json`, sounds and renders. Music: "Founders", FreeCol soundtrack by Alexander Zhelanov and Stian Grenborgen, CC BY 4.0 (credit wherever the video is published); effects CC0.
+
+## Thumbnails
+
+`web/thumb.js` poses three pictures (frame 0: Dante shocked, 1: Dante violet, 2: Mang Celso with the prop) and `thumb.py` adds the light and the headline. With the `PROJ` list of `render_all.sh`, run in `../bote`: `node render.mjs <dir> 0,1,2 2160 1 "&mode=thumb&ch=1"`, then `python3 thumb.py <dir>/f0000.jpg <out.jpg> bakal` (or `violet` with frame 1, `suporta` with frame 2).
