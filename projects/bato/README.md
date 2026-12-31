@@ -9,7 +9,18 @@
 | 6.2-9.9 | Whip to Dante laughing over the bamboo fence; one neighbour topples over, another drops to the ground |
 | 9.9-12.8 | "Hoy, Mang Celso! Babagsak 'yan!" over Mang Celso's shoulder, then arms crashing down |
 | 12.8-14.9 | Dante at his flat doorway; on "patag" he strokes his own flat hair |
-| 14.9-19.4 | "Hintayin mo lang": cap up and a wink; he knocks on the post, points at the flat lintel, Dante turns violet, then white again |
+| 14.9-19.4 | "Hintayin mo lang": cap up and a wink; he knocks on the post, points at the flat lintel, wide shot of both doorways, Dante turns violet, then white again |
+| 19.4-24.3 | How it was built: stones set left and right from a scaffold, one wedge shown to the camera with glowing edges, the last pair, the keystone heaved up |
+| 24.3-27.3 | The keystone goes in, two pats, the joints glow |
+| 27.3-30.2 | "Ang sikreto?": glasses off; two hanging boards, ARCH and COMPRESSION |
+| 30.2-35.9 | A bench with a little flat door: a stone marked BIGAT makes it bend, crack and collapse |
+| 35.9-40.0 | The same stone on a little arch: chevrons run down both sides; Dante presses with both hands, violet, nothing moves |
+| 40.0-44.1 | The real arch: arrows out, then down into the two posts |
+| 44.1-49.8 | Fill, coping, cement bags, the big stone and two boys on top; meters BIGAT and HIGPIT; the joints close |
+| 49.8-58.4 | "Teka": Dante knocks on the post; Mang Celso explains with his arms; a bag slips onto the flat hair, one neighbour topples over, another sits down |
+| 58.4-63.0 | Months: calendar pages, rain, vines; the flat lintel cracks and comes down in three steps while Dante holds it |
+| 63.0-66.2 | Both doorways wide, then Mang Celso with coffee, cap lifted |
+| 66.2-68.7 | Dante gets an arch too, nobody is surprised; the last 0.7 s is the first picture again (loop) |
 
 ## Code
 
@@ -22,8 +33,9 @@ Engine from `../bote/web`; actors, camera and houses from `../kotse/web`; helper
 | `web/lugar.js` | the two front yards, walls, bamboo fence, light |
 | `web/bukid.js` | the road, rice, tree and hills |
 | `web/tauhan.js` | Mang Celso (cap he can lift, glasses), Dante (flat hair), mallet grips |
-| `web/k1.js` | the shots, every gesture on its spoken word |
-| `web/story.js` | picks the shot for a moment, the frame loop |
+| `web/gamit4.js` | bench with the two little models (the slab bends and breaks in the geometry), BIGAT stone, chevrons, arrows, hanging boards, wall over the arch, cement bags, scaffold, meters, mug, calendar pages, vines, timber props |
+| `web/k1.js` - `web/k4.js` | the shots, every gesture on its spoken word |
+| `web/story.js` | picks the shot for a moment, widens every shot by 15 %, the frame loop |
 | `web/manok.js` | the hens |
 | `cues.py` | sound effects and music, mixed by `../bote/mix.py` |
 
