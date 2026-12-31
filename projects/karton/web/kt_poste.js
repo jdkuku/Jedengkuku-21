@@ -1,0 +1,2 @@
+import { mesh, cyl, box } from './world.js'; import { kanto } from './kanto.js'; import { std } from './mats.js';
+/** posts at both ends of the street wires, which would otherwise stop in the open sky */ { const kh = std('#8a7f72', { roughness: .9, blot: .4, scale: 2 }), it = std('#2b2622', { roughness: .8 }); for (const x of [-18, 17]) { mesh(cyl(.085, .12, 7.2, 18), kh, kanto, [x, 2.30, -1.62]); mesh(box(1.5, .09, .09), it, kanto, [x, 5.50, -1.62]); for (const s of [-1, 0, 1]) mesh(cyl(.03, .04, .12, 12), it, kanto, [x + s * .6, 5.58, -1.62]); } }
