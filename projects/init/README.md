@@ -28,3 +28,6 @@ PROJ=. LUT=grade.cube ../bote/finish.sh blurred mix.wav init.mp4 71.39   # grade
 Cast sheet: `./render_all.sh dir 0-9 1080 "&mode=sheet"`, then `cast_sheet.py dir out.png`.
 
 Note: the contact-shadow (AO) pass in `../karton/web/gfx.js` reads depth at texel centres (`VQ`); without it smooth car sides get fine upright ribs. Use a new, empty frames folder for every full render: finished files are skipped, whatever their size.
+
+## Thumbnails
+`web/thumb.js` (`&mode=thumb`, frames 0-3) holds the poster scenes; render them at 2160 px wide twice, once plain and once with `&wala=1` (no people). `thumb.py <with> <without> <out.jpg> <42|66|aso>` finds the outline of the people from the two, adds light, sparks and snow, and sets the headline behind the heads.
