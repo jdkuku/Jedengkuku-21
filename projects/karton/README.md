@@ -11,6 +11,9 @@ The look follows general proportions measured from a reference channel (head abo
 | `web/kt_guhit.js` | pen, shapes, two-bone limbs, hands, shoes, the four skin colours (`BALAT`) |
 | `web/kt_mukha.js` | heads: eyes, brows, mouths, `BIGOTE`, `BALBAS`, `BUHOK`, `SUOT` (head wear); `F.mad` turns the face violet |
 | `web/kt_tao.js` | body, clothes (`DAMIT`), arm poses, walking |
+| `web/kt_braso.js` | shoulders and arms: `balikat` the joint, `arm` draws one, `kilosB(t, [[time, pose], …])` moves an arm through poses (shoulder, elbow, hand in turn), `kaway` waves, `bitin` idle arm |
+| `web/kt_pisika.js` | weight and acting: `katawan(c, t, fn)` puts weight on any pose function; `tayo`, `talon`, `upuin`, `tawa`, `pasan`, `kibit` (shrug), `yuko` (duck), `pugay` (cap tip), `luhod` (kneel), `lawit` (hanging thing), `masa` how heavy a person is |
+| `web/kt_bigat.js` | `mode=bigat`: test of shoulders, joints and weight, 510 frames |
 | `web/kt_lakad.js` | walk and run: `sikad(c, u, dir, { run })`, `haba` metres of one cycle, `tagal` seconds of one cycle, `bilang` for a changing speed, `abot` moves one arm to another pose. `u` = metres gone / `haba`, so no foot slides. `dir` and `tilt` come from `tungo()` in `kt_mesh.js` |
 | `web/kt_galaw.js`, `web/kt_dala.js` | sneak, crouch, blink (and the walk and run again); things held in the hand |
 | `web/kt_cast.js` | the nine people (`TAUHAN`) |
@@ -51,6 +54,8 @@ NOVO=1 PROJ=$PWD python3 ../bote/mix.py x <sounds dir> <music dir> mix.wav 16
 node dibuho.mjs heads.png 2160 2620 1 ulo_sheet.fn.js
 # the walk and run test
 ./render_all.sh <frames> 0-506 1080 "&mode=lakbay" && python3 labo.py <frames> <blurred> 0-116,117-212,213-338,339-404,405-506
+# the test of joints and weight
+./render_all.sh <frames> 0-509 1080 "&mode=bigat" && python3 labo.py <frames> <blurred> 0-107,108-167,168-296,297-389,390-509
 # the world test
 ./render_all.sh <frames> 0-467 1080 "&mode=mundo" && python3 labo.py <frames> <blurred> 0-80,109-131,142-152,344-353,387-467
 python3 grapiks.py mundo/titles.json <titles> 468
