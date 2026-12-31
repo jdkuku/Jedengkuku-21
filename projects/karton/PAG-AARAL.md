@@ -41,6 +41,21 @@ Facing: three quarters 71 %, front 25 %, profile 2 %, back 2 %. Camera: eye leve
 - Fast wheels and rods are strongly blurred: `labo.py` (half-open shutter from optical flow).
 - Weather (eye): snow about 19, night 16, rain or fog 4 of 72. Smoke plumes, splashes, embers, debris.
 
+## Walk and run
+
+Source: the reference video of the client, 30 fps, 21.2 to 22.2 s, 52.95 to 53.5 s and 61.9 to 62.4 s. The channel's previews and stills show **no walking or running cycle**, so the run follows common running mechanics in the same style.
+
+| | Reference walk | Our walk | Our run |
+|---|---|---|---|
+| One cycle (two steps) | .37 to .40 s | .42 to .74 s, each person their own | .36 to .44 s |
+| One step | about .9 head | .75 to 1.2 heads (Lolo Amboy .5) | 1.1 to 1.7 heads (Lolo Amboy 1.0) |
+| Up and down | about .2 head | .10 to .21 head | .13 to .17 head |
+| Trunk forward | about 10 degrees | 2 to 13 degrees | 11 to 22 degrees |
+
+- Walk: heel first with the toes up, then flat and lowest while the front knee gives; highest when the feet pass, swing knee bent; the heel peels off and the foot rolls on its toes. Arms go against the legs, elbow soft and behind, forearm in front of the belly.
+- Run: lands flat on a bent knee, pushes off behind, both feet in the air, heel kicked up, knee driven forward, elbows about 90 degrees.
+- A planted foot does not move on the ground: the way gone sets the phase (measured slide 0.00 %).
+
 ## Vehicles, bevels, graphics
 
 - A vehicle in about 61 % of the stills (eye), large in the frame, often from low.

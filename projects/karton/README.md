@@ -11,7 +11,8 @@ The look follows general proportions measured from a reference channel (head abo
 | `web/kt_guhit.js` | pen, shapes, two-bone limbs, hands, shoes, the four skin colours (`BALAT`) |
 | `web/kt_mukha.js` | heads: eyes, brows, mouths, `BIGOTE`, `BALBAS`, `BUHOK`, `SUOT` (head wear); `F.mad` turns the face violet |
 | `web/kt_tao.js` | body, clothes (`DAMIT`), arm poses, walking |
-| `web/kt_galaw.js`, `web/kt_dala.js` | run, walk, sneak, crouch; things held in the hand |
+| `web/kt_lakad.js` | walk and run: `sikad(c, u, dir, { run })`, `haba` metres of one cycle, `tagal` seconds of one cycle, `bilang` for a changing speed, `abot` moves one arm to another pose. `u` = metres gone / `haba`, so no foot slides. `dir` and `tilt` come from `tungo()` in `kt_mesh.js` |
+| `web/kt_galaw.js`, `web/kt_dala.js` | sneak, crouch, blink (and the walk and run again); things held in the hand |
 | `web/kt_cast.js` | the nine people (`TAUHAN`) |
 | `web/kt_damit.js` | clothes with cloth, seams and metal: `TELA2` from the front, `LIKOD2` from behind |
 | `web/kt_sumbrero.js` | hats with a real shape (`SUMBRERO`): pinuno, helmet, gupit, gora, salakot, toque, bandana |
@@ -19,6 +20,7 @@ The look follows general proportions measured from a reference channel (head abo
 | `web/kt_dyip.js` | the bevelled jeepney; `mode=dyip` shows it from six sides |
 | `web/kt_mundo.js`, `mundo/` | `mode=mundo`: the world test, 468 frames, its sound cues and titles |
 | `labo.py`, `grapiks.py`, `tapos.sh` | motion blur, titles and speed box, grade and join |
+| `web/kt_lakbay.js`, `lakbay/`, `yapak.mjs`, `lakad_sheet.fn.js` | `mode=lakbay`: the walk and run test, 507 frames, its cues, titles and list of footfalls; the sheet of the cycles |
 | `web/kt_mesh.js` | `Karton`: puts a person in the 3D world |
 | `web/kt_gamit.js` | the truck tyre and the hiding places |
 | `web/kt_sheet.js` | `mode=sheet`: frames 0-8, each person at work |

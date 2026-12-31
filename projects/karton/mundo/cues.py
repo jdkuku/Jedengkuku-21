@@ -13,12 +13,12 @@ X(A2 + 1.98, 'g:electric-1', -21, cut=.25, fade=.12); X(A2 + 2.92, 'g:electric-1
 for h in (.2, 1.1, 2.1): X(A2 + h, 'g:hiss-2', -22, fade=.3, pan=-.4)
 # 3. rain: one splash for every step, a big one in the puddle
 X(A3 + .02, 'm:146', -7, cut=2.7, fade=1.0)
-for n in range(1, 14): X(A3 + n * .191, f'g:splash-{(1, 2, 4, 5)[n % 4]}', -13 - n % 2 * 2, sp=1.15, cut=.35, fade=.12, pan=-.2 + .03 * n)
+for n in range(1, 13): X(A3 + n * .2148, f'g:splash-{(1, 2, 4, 5)[n % 4]}', -13 - n % 2 * 2, sp=1.15, cut=.35, fade=.12, pan=-.2 + .03 * n)
 X(A3 + 2.26, 'g:splash-3', -6, cut=.6, fade=.25)
 for i in range(4): X(A3 + .25 + i * .7, 'g:creak3', -24, cut=.2, fade=.08, sp=1.5, pan=.3)
 # 4. night: steps, a clank, the beam jumps to it, whisper into the radio
 cut(A4, -19)
-for i in range(4): X(A4 + .12 + i * .31, f'g:footstep_grass_00{i}', -13, cut=.22, fade=.08)
+for i, a in enumerate((.25, .62, 1.02)): X(A4 + a, f'g:footstep_grass_00{i}', -13, cut=.22, fade=.08)
 X(A4 + 1.00, 'g:impactMetal_medium_001', -7, cut=.6, fade=.3, pan=.5); X(A4 + 1.15, 'm:004', -10, al='pk'); X(A4 + 1.20, 'm:021', -13, cut=.8, fade=.4); X(A4 + 1.75, 'm:072', -19); X(A4 + 2.05, 'm:072', -19); X(A4 + 2.27, 'm:013', -18, cut=.2, fade=.1); X(A4 + 2.40, 'g:switch_003', -9); X(A4 + 2.46, 'g:hiss-3', -21, cut=.5, fade=.2); X(A4 + 2.55, 'g:owl-1', -17, cut=.7, fade=.3, pan=.6)
 # 5. everybody rides past
 cut(A5); X(A5 + .30, 'g:car_horn-1', -10, pan=-.2); X(A5 + .62, 'g:car_horn-1', -11, pan=-.1); X(A5 + 1.75, 'm:011', -13, al='pk', cut=1.6, fade=.4); X(A5 + 1.05, 'g:laugh-1', -13, cut=1.2, fade=.4); X(A5 + 1.35, 'g:laugh-2', -15, cut=1.1, fade=.4, pan=.3)
