@@ -32,6 +32,27 @@ Karton na mga tauhan (2D na cutout) sa 3D na mundo. Walang pangalan ng totoong t
 | 56.7 – 58.3 | Sumagwan sila nang todo | Sagwan nang todo, kumakaway ang kapitan |
 | 58.3 – 60.1 | habang bumaluktot ang riles | Riles, switch, liwanag sa mukha ng kapitan sa periskopyo: balik sa unang kuha |
 
+## Mga file
+
+| file | laman |
+|---|---|
+| `web/b1.js` – `web/b4.js` | ang mga kuha, bawat kilos nasa mismong salita |
+| `web/cast.js`, `web/tauhan3.js` | mga tauhan: kapitan, Tino, pitong kasama, guwardiya |
+| `web/loob.js`, `web/submarino.js` | loob at labas ng submarine |
+| `web/tren.js`, `web/riles.js` | tren sa singaw; riles na bumabaluktot sa bigat, hukay, graba |
+| `web/dagat.js`, `web/bukid.js`, `web/usok.js` | dagat na may bula, damuhan sa gabi, usok at singaw |
+| `web/gamit6.js` – `web/gamit8.js` | lata ng atsara, switch, walnut, sagwan, pala, parol, palaso, laruang tren |
+| `cues.py` | mga tunog at musika, hinahalo ng `../bote/mix.py` |
+
+Wala sa repo ang boses at ang `web/timing.json` (oras ng mga salita).
+
 ## Pagpapatakbo
 
-    bash render_all.sh <frames> 0-1803 1080 "&mode=story&ch=1,2,3"
+    bash render_all.sh <frames> 0-1802 1080 "&mode=story&ch=1,2,3,4"
+    python3 ../karton/labo.py <frames> <malabo> 0-63,64-102,...        # motion blur, isang saklaw bawat kuha
+    PROJ=. python3 ../bote/mix.py voice.mp3 sfx music mix.wav 60.11
+    PROJ=. LUT=grade.cube ../bote/finish.sh <malabo> mix.wav torpedo.mp4 60.11
+
+Unang frame ng bawat kuha: 0 64 103 140 206 224 319 372 472 531 591 642 701 726 791 846 939 999 1048 1120 1213 1326 1446 1539 1597 1701 1758 1783 1797.
+
+Musika: "Fearless Sailors" at "Lost City", FreeCol soundtrack nina Alexander Zhelanov at Stian Grenborgen, CC BY 4.0 (ilagay ang pangalan nila saanman i-post); mga effects CC0.
