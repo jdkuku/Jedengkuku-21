@@ -74,5 +74,21 @@ ch = w('chill'); po = w('paolo', 66); X(64.10, 'm:006', -15, al='pk'); X(ch - .1
 ky = w('kaya'); tr = w('tirik'); X(67.03, 'm:004', -14, al='pk'); X(ky + .1, 'm:145', -15); X(tr + .1, 'm:006', -14, al='pk'); X(w('araw', 68.4) + .1, 'g:frying_sizzle-2', -20, cut=.8, fade=.3); X(69.23, 'm:005', -14, al='pk')
 for t0, p in ((69.22, .1), (69.50, -.3), (69.80, .2), (70.05, -.1), (70.28, .35)): puff(t0, -9, p, 1.0); X(t0, 'm:021', -14); X(t0 + .02, 'g:impactMetal_light_002', -15, cut=.2, fade=.08, pan=p)
 X(70.84, 'g:doorClose_000', -15, cut=.3, fade=.1); X(71.05, 'm:006', -16, al='pk')
+# --- the dog who rides along, and the other small things of the story
+def bark(t, g=-14, p=0, n=1, sp=1.25):
+    for i in range(n): X(t + i * .24, f'g:dog-{i % 5 + 1}', g + 5 - i, cut=.3, fade=.08, pan=p, sp=sp + .05 * (i % 2))
+def pant(t, n=5, g=-24, p=0):
+    for i in range(n): X(t + i * .17, 'g:breath-%d' % (i % 3 + 1), g + 4 - (i % 2), cut=.12, fade=.05, pan=p, sp=1.9)
+bark(9.72, -17, -.15, 2); pant(10.3, 4, -25, -.15); pant(23.0, 5, -26, .1)
+ak2 = w('umaakyat'); X(ak2 + .12, 'g:pop-1', -13, cut=.2, fade=.08); X(ak2 + .14, 'm:144', -20); X(ak2 + .42, 'g:pop-3', -14, cut=.2, fade=.08); pant(35.4, 6, -24, .25)
+X(41.40, 'g:dishes-2', -19, cut=.4, fade=.15, pan=-.2); X(hu - .05, 'g:cooking-2', -19, cut=1.2, fade=.4, pan=-.2)
+for i in range(4): X(hu + .10 + i * .16, f'g:pop-{i + 1}', -19, cut=.12, fade=.05, sp=.85 + .06 * i, pan=-.2)
+X(ti + .28, 'g:pop-2', -13, cut=.2, fade=.08, sp=.85, pan=.15)
+for i in range(4): X(ga + .10 + i * .24, 'm:135', -21, cut=.12, fade=.04, sp=1.25, pan=.15)
+bark(53.5, -23, .2, 1, 1.1)
+for i in range(4): X(61.05 + i * .28, 'g:paper-%d' % (i + 1), -17, cut=.35, fade=.12, pan=(-.2, .2)[i % 2])
+window(62.95, -16, .25); bark(63.22, -15, .25, 1); X(63.48, 'g:spring-2', -15, cut=.4, fade=.15, pan=.2); X(63.52, 'g:whoosh-5', -6, cut=.65, fade=.25, pan=.1); bark(63.66, -11, 0, 2)
+X(64.40, 'g:impactSoft_heavy_001', -8, cut=.25, fade=.1, pan=.2); X(64.42, 'g:cloth1', -16, pan=.2); X(ch + .02, 'g:pop-3', -15, cut=.2, fade=.08, pan=.2); X(ch + .06, 'm:144', -19, pan=.2)
+bark(66.7, -17, -.2, 1); pant(68.2, 4, -26, -.1); bark(69.0, -18, -.1, 1)
 # --- music, the street
 M = [(0, D, 'tailwind.ogg', 65.9, -20.5, .03, .05), *[(max(0, i * 9 - .5), min(D, (i + 1) * 9 + .5), 'g:traffic-3', .1, -33, .5 if i else .2, .5 if (i + 1) * 9 < D else .1) for i in range(9) if i * 9 < D]]

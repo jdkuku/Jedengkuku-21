@@ -10,6 +10,7 @@ Flat "Karton" people in the realistic world (`../karton`), 30 fps, 2142 frames.
 | `web/bukid.js`, `web/kalsada.js` | the avenue: asphalt and pavement skins, kerbs, crossing, traffic light, the 42 °C board, noon light, air that trembles |
 | `web/tauhan2.js` | Paolo (dark glasses he can push up), Nilo (wet shirt, loose tie, towel), two more drivers; people sitting in a car with an arm outside; umbrella, fan, handkerchief, iced drink |
 | `web/gamit5.js` | camera keys, hot and cool air, ribbons, sparkles, big letters, thermometer, stopwatch, fuel gauge, the egg on the bonnet |
+| `web/dagdag.js` | the running gag and small details: the dog that rides with Nilo, melts and leaps to Paolo's car; people on the pavement; temperature tags; rolls baking on the dash; two fuel gauges; papers in the wind |
 | `web/b1.js` - `web/b3.js` | the shots, every gesture on its spoken word |
 | `web/story.js` | picks the shot for a moment (`&ch=1,2,3`) |
 | `web/sheet.js`, `cast_sheet.py` | cast sheet |
@@ -25,3 +26,5 @@ PROJ=. LUT=grade.cube ../bote/finish.sh blurred mix.wav init.mp4 71.39   # grade
 ```
 
 Cast sheet: `./render_all.sh dir 0-9 1080 "&mode=sheet"`, then `cast_sheet.py dir out.png`.
+
+Note: the contact-shadow (AO) pass in `../karton/web/gfx.js` reads depth at texel centres (`VQ`); without it smooth car sides get fine upright ribs. Use a new, empty frames folder for every full render: finished files are skipped, whatever their size.
