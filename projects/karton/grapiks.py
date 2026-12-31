@@ -8,7 +8,7 @@ def shade(L):
     a = L.split()[3]; s = Image.new('RGBA', L.size, (14, 8, 22, 0)); s.putalpha(a.filter(ImageFilter.GaussianBlur(9 * K)).point(lambda v: min(255, int(v * 1.5)))); return Image.alpha_composite(s, L)
 C = {}
 def pamagat(e, k):
-    key = (e['ulo'], round(k, 3))
+    key = (e['ulo'], e.get('oras'), round(k, 3))
     if key not in C:
         L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L); x, y = 70 * K, 250 * K; d.rectangle([x, y + 4 * K, x + 12 * K, y + (4 + 132 * k) * K], fill='#ffd43b'); d.text((x + 34 * K - 26 * K * (1 - k), y - 4 * K), e['ulo'], font=F(72), fill='#ffffff', stroke_width=int(4 * K), stroke_fill='#17101c'); d.text((x + 36 * K - 40 * K * (1 - k), y + 82 * K), e['oras'], font=F(44), fill='#ffd43b', stroke_width=int(3 * K), stroke_fill='#17101c'); C[key] = shade(L)
     return C[key]
