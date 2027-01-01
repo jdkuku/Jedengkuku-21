@@ -12,6 +12,6 @@ def one(i, lo, hi, SH=.5, N=13):
 if __name__ == '__main__':
     J = [(i, a, b) for a, b in R for i in range(a, b + 1)]; done = {i for i, _, _ in J}
     for n in sorted(os.listdir(D)):
-        if n.endswith('.jpg') and int(n[1:5]) not in done and not os.path.lexists(f'{OUT}/{n}'): os.symlink(os.path.abspath(f'{D}/{n}'), f'{OUT}/{n}')
+        if n.endswith('.jpg') and int(n[1:-4]) not in done and not os.path.lexists(f'{OUT}/{n}'): os.symlink(os.path.abspath(f'{D}/{n}'), f'{OUT}/{n}')
     with ProcessPoolExecutor(4) as ex: r = list(ex.map(one, *zip(*J)))
     print(len(r), 'blurred; mean movement px', round(np.mean([v for _, v in r]), 1))
