@@ -1,4 +1,5 @@
 numpy
 pillow
+opencv-python-headless
 # for the exact word timing (python tools/timing.py --get-model):
 # onnxruntime

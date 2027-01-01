@@ -1,0 +1,19 @@
+// The whole Karton film: picks the shot for a moment, lets it act and set its camera, renders. film.json names the chapter files: {"chapters": ["k1", "k2"]}; ?ch=k1 loads only some of them.
+// A chapter exports SHOTS = [[start second, (t) => { ...; return { f: [x, y, z] or metres, b: blur }; }], ...] and, if it wants, bawat(t), which runs before every shot (clothes that change, lamps that must be off).
+import { render, setDof, Q, camera } from './gfx.js'; import { NONE, C, TM } from './stage.js'; import './kt_tunay.js'; import { itago, LAHAT, TINT } from './kt_mesh.js'; import { mainit, malamig, lay } from './gamit5.js'; import { linis } from './linis.js';
+const DRY = Q.get('dry'), FILM = await (await fetch('film.json')).json(), L = [], BAGO = [];
+for (const n of Q.get('ch') ? Q.get('ch').split(',') : FILM.chapters) { const M = await import(`./${n}.js`); L.push(...M.SHOTS); if (M.bawat) BAGO.push(M.bawat); } L.sort((a, b) => a[0] - b[0]);
+export const TOTAL = Math.round(TM.dur * 30); console.log('CUTS ' + L.map((s) => Math.ceil((s[0] - 5e-6) * 30)).join(','));
+export const frame = (f) => { globalThis.FRM = f; const t = f / 30 + 5e-6; let i = L.length - 1; while (i > 0 && t < L[i][0]) i--;
+  NONE(); C.g.visible = false; itago(); TINT.setRGB(1, 1, 1); mainit.off(); malamig.off(); linis(t); for (const b of BAGO) b(t); const o = L[i][1](t) || {};
+  setDof(typeof o.f === 'number' ? o.f : o.f ? lay(o.f) : 5, o.b ?? .5); if (!DRY) render(f, null); };
+
+// ---------- the same in every world: in-betweens of the arms, and two runs without a picture ----------
+/** where an arm changes its pose in a single frame, kinis.json (made by  python kit.py kinis <film>) holds the joints for the few frames in which it travels there */
+if (!Q.get('tala')) { const M = await fetch('./kinis.json').then((r) => r.ok ? r.json() : {}).catch(() => ({})); globalThis.KINIS = (c, s, J, A) => { const q = M[globalThis.FRM + ' ' + c.KID + ' ' + s]; if (!q) return J; if (q[7] && !A.over && !A.under) A.k = q[7]; return { a: [q[0], q[1]], t1: q[2], t2: q[3], l1: q[4], l2: q[5], ha: q[6] }; }; }
+/** ?dry=1&tala=1&fa=&fb=: the joints of every arm in every frame (tala=2: the place of every body), for tools/kinis.py */
+export const tala = () => { const r = (x) => +x.toFixed(4), a = +Q.get('fa'), b = Math.min(+Q.get('fb'), TOTAL - 1); let o = []; if (Q.get('tala') === '2') for (const k in LAHAT) { const K = LAHAT[k], put = K.put.bind(K); K.put = (q) => { const P = q.P || {}, n = (x) => r(Array.isArray(x) ? x[1] || 0 : +x || 0); o.push([globalThis.FRM, k, r(q.at[0]), r(q.y || 0), r(q.at[1]), n(P.hx), n(P.hip) - n(P.hop), n(P.lean), q.k || 1]); return put(q); }; }
+  globalThis.KINIS = (c, s, J, A) => { if (Q.get('tala') === '1') o.push([globalThis.FRM, c.KID, s, r(J.a[0]), r(J.a[1]), r(J.t1), r(J.t2), r(J.l1), r(J.l2), r(J.ha), A.k || 'lambot']); return J; };
+  for (let f = a; f <= b; f++) { try { frame(f); } catch (e) { console.log('ERR ' + f + ' ' + e.message); } if (o.length > 60 || f === b) { console.log('TALA ' + JSON.stringify(o)); o = []; } } };
+/** ?dry=1: runs every shot quickly without a picture and tells what goes wrong: errors, a camera or a person at NaN */
+export const tuyo = () => { const bad = new Set(); let n = 0; L.forEach((s, i) => { const a = s[0], b = L[i + 1]?.[0] ?? TM.dur; for (let t = a + .01; t < b; t += .17) { n++; try { frame(Math.ceil(t * 30)); const c = camera.position; if (!(Math.abs(c.x + c.y + c.z + camera.fov) < 1e9)) throw new Error('camera NaN'); for (const k in LAHAT) { const g = LAHAT[k].g; if (g.visible && !(Math.abs(g.position.x + g.position.y + g.position.z) < 1e9)) throw new Error(k + ' stands at NaN'); } } catch (e) { const k = a + ' ' + e.message; if (!bad.has(k)) { bad.add(k); console.log('BAD shot ' + a.toFixed(2) + ' at ' + t.toFixed(2) + ' s: ' + e.message + ' ' + (e.stack || '').split('\n')[1]); } } } }); console.log('DRY ' + n + ' moments, ' + bad.size + ' problems'); };

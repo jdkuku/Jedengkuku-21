@@ -8,7 +8,8 @@ When is every word of the script spoken? Writes {"words": [{"w","s","e"}, ...], 
             pip install onnxruntime   and the model once:   python tools/timing.py --get-model   (290 MB download)
   auto      ctc when the model is there, else pauses, else estimate
 
-The script must hold EXACTLY the words of the recording, numbers written out in words ("dalawang daan", not "200")."""
+The script must hold EXACTLY the words of the recording. A number or a short form is written [as it is spoken|as it is written]: [nineteen forty-five|1945].
+The captions show the written form. Every word also gets the times of its letters ("l"), for the lip-sync of engine bigkas.js: measured with ctc, spread evenly with the other methods."""
 import argparse, json, os, re, subprocess, sys, tarfile, unicodedata, urllib.request
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -19,7 +20,15 @@ END = re.compile(r'[.!?\u2026]["\u201d)]*$'); COM = re.compile(r'[,;:\u2014-]["\
 
 
 def words(p):
-    t = Path(p).read_text('utf-8-sig').replace('\u2014', '\u2014 ').replace('\u201c', '"').replace('\u201d', '"').replace('\u2019', "'"); return [w for w in t.split() if re.search(r'\w', w)]
+    t = Path(p).read_text('utf-8-sig').replace('\u2014', '\u2014 ').replace('\u201c', '"').replace('\u201d', '"').replace('\u2019', "'"); W, D = [], []
+    for m in re.finditer(r'\[([^|\]]+)\|([^\]]*)\]|(\S+)', t):
+        q = [m[3]] if m[3] else m[1].split(); q = [w for w in q if re.search(r'\w', w)]; W += q; D += q if m[3] else [m[2]] + [''] * (len(q) - 1) if q else []
+    return W, D
+def spread(w, s, e):  # letters dealt out over the word, vowels longer
+    q = [c for c in unicodedata.normalize('NFD', w.lower()) if c.isalpha() and not unicodedata.combining(c)]; k = [1.5 if c in 'aeiou' else .8 for c in q]; n = sum(k) or 1; o = []; t = s
+    for c, v in zip(q, k): d = (e - s) * v / n; o.append([c, round(t + d * .15, 3), round(t + d * .85, 3)]); t += d
+    return o
+LET = {}
 def weight(w):  # how long a word takes to say, in rough syllables
     s = re.sub(r'[^\w]', '', w.lower()); s = ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c)); return max(1, len(re.findall(r'[aeiouy]', s))) + .12 * len(s)
 def load(v, sr): return np.frombuffer(subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', str(v), '-ac', '1', '-ar', str(sr), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
@@ -79,11 +88,12 @@ def ctc(W, x):
     with ProcessPoolExecutor(max(1, min(4, os.cpu_count() or 1))) as ex: O = list(ex.map(_score, [x[int(a * 16000):int(b * 16000)] for a, b in P]))
     L = np.concatenate(O).astype(np.float32); T = np.concatenate([a + (np.arange(len(r)) + .5) * (b - a) / len(r) for (a, b), r in zip(P, O)]); tok = {}
     for l in open(M / 'tokens.txt', encoding='utf8'): a, b = l.rstrip('\n').rsplit(' ', 1); tok[a or ' '] = int(b)
-    seq, own = [], []
+    seq, own, rev = [], [], []
     for i, w in enumerate(W):
         q = [c for c in w.lower() if c in tok and c.isalpha()] or [c for c in unicodedata.normalize('NFD', w.lower()) if c in tok and c.isalpha()]
         if not q: sys.exit(f'STOP: "{w}" has no letters to listen for; write numbers and signs out in words')
         if i: seq.append(tok[' ']); own.append(-1)
+        rev.append(q)
         for c in q: seq.append(tok[c]); own.append(i)
     n = len(seq); ext = np.zeros(2 * n + 1, int); ext[1::2] = seq; N = len(ext); E = L[:, ext]; F = len(T); D_ = np.full(N, -1e9, np.float32); D_[0] = E[0, 0]; D_[1] = E[0, 1]; BP = np.zeros((F, N), np.int8); skip = np.zeros(N, bool); skip[2:] = (ext[2:] != 0) & (ext[2:] != ext[:-2])
     for t in range(1, F):  # best path of the exact text through the scores
@@ -93,6 +103,7 @@ def ctc(W, x):
     dt = float(np.median(np.diff(T))); own = np.array(own); o = []; low = []
     for i, w in enumerate(W):
         fr = np.where(np.isin(path, np.where(own == i)[0] * 2 + 1))[0]; o.append([w, T[fr[0]] - dt / 2, T[fr[-1]] + dt / 2]); c = float(np.exp(L[fr, ext[path[fr]]].mean()))
+        LET[i] = [[u, round(float(T[q[0]] - dt / 2), 3), round(float(T[q[-1]] + dt / 2), 3)] for u, z in zip(rev[i], np.where(own == i)[0]) for q in [np.where(path == 2 * z + 1)[0]] if len(q)]
         if c < .5: low.append(f'{w} ({T[fr[0]]:.1f} s)')
     if low: print('NOT SURE about:', ', '.join(low), '\n(a few are normal; many in a row = the script differs from the recording there)')
     return snap(o, x)
@@ -123,7 +134,7 @@ def get_model():
 
 def main():
     if '--get-model' in sys.argv: return get_model()
-    P = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); P.add_argument('script'); P.add_argument('out'); P.add_argument('--voice'); P.add_argument('--method', default='auto', choices=['auto', 'ctc', 'pauses', 'estimate']); a = P.parse_args(); W = words(a.script); m = a.method
+    P = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); P.add_argument('script'); P.add_argument('out'); P.add_argument('--voice'); P.add_argument('--method', default='auto', choices=['auto', 'ctc', 'pauses', 'estimate']); a = P.parse_args(); W, D = words(a.script); m = a.method
     if m == 'auto':
         try: import onnxruntime; lib = True
         except ImportError: lib = False
@@ -131,13 +142,13 @@ def main():
     if m != 'estimate' and not a.voice: sys.exit('STOP: no voice recording found (films/<film>/voice.mp3 or .wav)')
     if m == 'ctc' and not M.is_dir(): sys.exit('STOP: the model is not here yet: python tools/timing.py --get-model')
     num = [w for w in W if re.search(r'\d', w)]
-    if num and m == 'ctc': print('write these out in words, as they are spoken:', ', '.join(num))
+    if num and m == 'ctc': print('write these as [spoken|written], for example [nineteen forty-five|1945]:', ', '.join(num))
     if m == 'estimate':
         o, dur = estimate(W); n = int(dur * 30) + 1; env = np.zeros(n)
         for w, s, e in o:
             for i in range(int(s * 30), min(n, int(e * 30) + 1)): env[i] = .35 + .6 * abs(np.sin((i / 30 - s) * 5.6 * np.pi / 1.4))
     else: x = load(a.voice, 16000); dur = len(x) / 16000; o = ctc(W, x) if m == 'ctc' else pauses(W, x); y = load(a.voice, 48000); env = env30(y, 48000); dur = len(y) / 48000
-    json.dump({'method': m, 'words': [{'w': w, 's': round(float(s), 3), 'e': round(float(e), 3)} for w, s, e in o], 'env': [round(float(v), 2) for v in env], 'dur': round(dur, 4)}, open(a.out, 'w', encoding='utf8'), ensure_ascii=False)
+    json.dump({'method': m, 'words': [{'w': w, 's': round(float(s), 3), 'e': round(float(e), 3), **({'d': D[i]} if D[i] != w else {}), 'l': LET.get(i) or spread(w, float(s), float(e))} for i, (w, s, e) in enumerate(o)], 'env': [round(float(v), 2) for v in env], 'dur': round(dur, 4)}, open(a.out, 'w', encoding='utf8'), ensure_ascii=False)
     print(f'{len(o)} words, {dur:.2f} s = {round(dur * 30)} frames, method: {m}\n'); l = ''
     for w, s, e in o:
         l += f'{w}@{s:.2f} '

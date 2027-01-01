@@ -17,9 +17,17 @@
 | Text on a sign is cut or unreadable | too many letters | 1-2 words per board, 8 % of the picture height or more |
 | Music or forest sound stops early | the file is shorter than its place | repeat it with overlaps (see `films/kariton/cues.py`) |
 | Words are hard to hear | effects within 4 dB of the voice | `kit.py mix` lists them; lower by 3-5 dB or move them between words |
-| Anger stays violet | `mad` without an end | `win(t, from, to, .18, .4)` |
+| Anger stays violet | `mad` without an end | bilog `win(t, from, to, .18, .4)`, karton `io(t, a, b) * (1 - io(t, c, d))` |
 | Two laughing people fall into each other | both used the same side | turn them apart (`at` turn), 0.8 m between them, start 0.2 s apart |
 | Render stops half way | a browser ran out of memory | run the same command again; with less than 8 GB use `-j 2` |
+| Karton: an arm jumps in one frame | the pose changes with `t > x ? A : B` | fine for acting; `python kit.py kinis <film>` writes the in-betweens |
+| Karton: a body jumps in one frame | position or `hip` switches | move it with `io(t, a, b)` or `lerp`; kinis repairs arms only |
+| Karton: hand bends backwards | `a` too small or large | `a` is measured outward; hand to the own chest or mouth needs 2-3, hand away from the body 0-1 |
+| Karton: pale haze, or a person is gone | a number became NaN (0/0, root of a negative) | `python kit.py dry <film>` names the shot |
+| Karton: faces too dark on a phone | night or indoor light | light them in the scene first, then `python kit.py light <film>` |
+| White smear next to a flash | blur ran over the flash frame | put the frame into `flash` in film.json; jumps inside a shot into `blur_cuts` |
+| Lips do not fit | estimated letter times | use the speech model (`tools/timing.py --get-model`), then `timing` again |
+| Long render is stopped by a time limit | cloud machines stop programs after some hours | start the same command again; finished frames are kept |
 | No browser can be downloaded | the network blocks it | set `KIT_CHROME` to the program file of an installed Chrome, Edge or Chromium |
 | The page does not load | a mistake in a chapter file | read the ERR line; test one chapter with `--query "&ch=k2"` |
 

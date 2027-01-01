@@ -1,5 +1,7 @@
 # The engine
 
+> This is the guide of the older **bilog** style (`--style bilog`). For flat cut-out people in the realistic world read KARTON.md.
+
 Units: metres and seconds. `x` right, `y` up, `z` towards the viewer. A turn of 0 faces `+z` (the camera side), `PI/2` faces `+x`, `-PI/2` faces `-x`. A grown-up is about 1.65 m tall, the face is at about 1.3 m. 30 frames a second. `d` in hand poses: `+1` = the hand on the `+x` side when the person faces us (called `R`), `-1` = the other (`L`).
 
 ## How a frame is made
