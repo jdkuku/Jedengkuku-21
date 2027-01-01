@@ -1,5 +1,7 @@
 # New characters, things, places
 
+> Karton people (the default style): see "New person" in KARTON.md; longer examples are `worlds/baybayin/web/tauhan3.js` and `worlds/abenida/web/tauhan2.js`. The rest of this page is for the older bilog style; things and places are made the same way in both.
+
 ## A character
 Add an entry to `CAST` in a file of your film (for example `films/<film>/web/bagong_tauhan.js`), make the Actor once, and import that file at the top of `k1.js`. `engine/web/tauhan.js` (Tonio, Rico) and `cast4.js` are complete examples.
 
