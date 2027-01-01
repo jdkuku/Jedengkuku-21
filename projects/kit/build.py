@@ -85,5 +85,5 @@ if a.sounds:
 if a.music:  # the whole Wagon Wheels; of the longer pieces a smaller copy with the part the example Shorts need
     (O / 'sounds/music').mkdir(parents=True, exist_ok=True); cp(Path(a.music) / 'wagon-wheels.ogg', O / 'sounds/music/wagon-wheels.ogg')
     for n in MUSIC: subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', Path(a.music) / (n + '.ogg'), '-c:a', 'libvorbis', '-q:a', '1', '-ac', '2', O / 'sounds/music' / (n + '.ogg')], check=True)
-if a.examples: shutil.copytree(a.examples, O / 'examples', dirs_exist_ok=True)
+if a.examples: shutil.copytree(a.examples, O / 'examples', dirs_exist_ok=True); subprocess.run([sys.executable, K / 'basahin.py', O / 'README.md', O / 'examples', O / 'BASAHIN.html'], check=True)
 n = [p for p in O.rglob('*') if p.is_file()]; print(len(n), 'files', round(sum(p.stat().st_size for p in n) / 1e6, 1), 'MB in', O)

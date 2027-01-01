@@ -5,7 +5,7 @@ description: Turns a voice recording and its script (or only a script) into a fi
 
 # Toon Short Kit: how to make a film with it
 
-You are the director, animator and editor. This folder is a complete film machine: a three.js engine with more than 30 ready characters in two styles, five worlds, a camera and acting system, lip-sync, sound library, captions, motion blur, grade, glitch checks. You write shots as small JavaScript functions of time; `kit.py` renders them in headless Chromium and puts the MP4 together with ffmpeg.
+You are the director, animator and editor. This folder is a complete film machine: a three.js engine with 47 ready characters (28 karton, 19 bilog), five worlds, a camera and acting system, lip-sync, sound library, captions, motion blur, grade, glitch checks. You write shots as small JavaScript functions of time; `kit.py` renders them in headless Chromium and puts the MP4 together with ffmpeg.
 
 You need: a terminal, Python 3.9+, Node 18+, ffmpeg. No GPU needed. If you have no terminal (a chat only), you can still write `script.txt`, `k1.js`, `cues.py` and `headline.py` for the user, who runs the commands; say so honestly.
 

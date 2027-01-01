@@ -20,7 +20,7 @@ def mean(i):  # middle of the picture counts most
 c = [int(x) for x in A.cuts.split(',')] + [A.total]; B = {}
 for a, b in zip(c, c[1:]):
     m = [v for v in (mean(a + int((b - a) * u)) for u in (.15, .5, .85)) if v is not None]
-    if not m: continue
+    if not m: sys.exit(f'STOP: frames {a}-{b - 1} are not rendered yet')
     m = sum(m) / len(m); g = 1 + .42 * min(1, max(0, (A.goal - m) / (A.goal * .7))); g = round(g / .06) * .06
     if g >= 1.05: B.setdefault(round(g, 2), []).append((a, b - 1))
     print(f'frames {a}-{b - 1}: brightness {m:.2f}' + (f' -> gamma {g:.2f}' if g >= 1.05 else ''))

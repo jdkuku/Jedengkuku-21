@@ -207,7 +207,10 @@ def blur(F, rng='', fresh=False):
 
 
 def cmd_blur(a): F = Film(a.film); blur(F, a.frames or '', a.fresh)
-def light(F): run([sys.executable, ROOT / 'tools/liwanag.py', F.frames, F.dir / 'liwanag.txt', '--cuts', ','.join(map(str, info(F))), '--total', F.total, *(['--lut', ENG / 'kulay.cube'] if F.karton else [])])
+def light(F):
+    if run([sys.executable, ROOT / 'tools/liwanag.py', F.frames, F.dir / 'liwanag.txt', '--cuts', ','.join(map(str, info(F))), '--total', F.total, *(['--lut', ENG / 'kulay.cube'] if F.karton else [])]).returncode: die('the brightness could not be measured')
+
+
 def cmd_light(a): light(Film(a.film))
 
 

@@ -16,8 +16,8 @@ def flow(a, b):
 
 def one(D, OUT, i, lo, hi, SH=.5, N=13):
     cv2.setNumThreads(1); f = lambda i: f'{D}/f{i:04d}.jpg'; a = rd(f(i)); P = []
-    if i < hi: P.append(flow(a, rd(f(i + 1))))
-    if i > lo: P.append(-flow(a, rd(f(i - 1))))
+    if i < hi and os.path.exists(f(i + 1)): P.append(flow(a, rd(f(i + 1))))
+    if i > lo and os.path.exists(f(i - 1)): P.append(-flow(a, rd(f(i - 1))))
     if P:
         F = sum(P) / len(P); h, w = a.shape[:2]; X, Y = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32)); s = np.zeros(a.shape, np.float32); L = a.astype(np.float32) ** 2.2
         for u in np.linspace(-SH / 2, SH / 2, N): s += cv2.remap(L, X + F[..., 0].astype(np.float32) * float(u), Y + F[..., 1].astype(np.float32) * float(u), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)

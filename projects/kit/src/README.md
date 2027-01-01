@@ -19,7 +19,7 @@ Isang buong gawaan ng animated video: script at voiceover ang papasok, tapos na 
 
 1. Pindutin ang ZIP, tapos **Download**. Mapupunta ito sa **Downloads**.
 2. Buksan ang **Files** (Files by Google o My Files), hanapin ang ZIP, pindutin, tapos **Extract**.
-3. Mababasa mo sa phone ang mga `.md` file at makikita ang mga larawan sa `examples/`.
+3. Pindutin ang `BASAHIN.html` at buksan sa Chrome. Nandoon ang gabay na ito at ang mga larawan ng lahat ng tauhan, mukha at kilos.
 
 Ang phone mismo ay hindi makakapag-render ng video. Ibigay ang ZIP sa AI na may sariling computer o terminal (i-upload o ilagay sa GitHub), o ilipat sa computer mo. Kung chat lang ang AI, ang maliit na ZIP (`toon-short-kit-v2-lite.zip`) ang i-upload.
 
