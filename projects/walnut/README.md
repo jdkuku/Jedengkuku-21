@@ -38,3 +38,11 @@ Karton na mga tauhan (2D na cutout) sa 3D na mundo, kapareho ng `../torpedo`. Wa
 Wala sa repo ang boses at ang `web/timing.json` (oras ng mga salita at titik).
 
 Musika: "Fearless Sailors", "Lost City", "Royal Troops", "Settlers' Routine", "Musicbox", "Rainy Day", "Sunrise", "Wagon Wheels", "Tailwind", "Founders", FreeCol soundtrack nina Alexander Zhelanov at Stian Grenborgen, CC BY 4.0 (ilagay ang pangalan nila saanman i-post); mga effects CC0.
+
+## Thumbnails (YouTube, 1920 x 1080)
+
+`web/thumb.js` ang mga eksena (`?mode=thumb`): frame 0 "WALNUT VS TREN?!", frame 1 "MAY BANTAY?!", frame 2 "'WAG GAGALAW!". Iguhit ang bawat isa nang tatlong beses sa lapad na 3840: buo, walang tao (`&wala=1`), at tao na walang anino (`&wala=2`, para malinis ang gilid). Saka:
+
+    python thumb.py <buo> <walang tao> <out.jpg> walnut|bantay|dapa <walang anino>
+
+`thumb.py` ang naglalagay ng ilaw, baga at headline sa likod ng mga ulo; ang mga gamit sa titik ay kay `../init/thumb.py`. Tingnan din sa lapad na 480: ganoon kaliit sa telepono. Walang mahalaga sa kanang-ibaba, doon ang oras ng YouTube.
